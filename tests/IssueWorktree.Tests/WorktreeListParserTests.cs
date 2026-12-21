@@ -15,9 +15,9 @@ public sealed class WorktreeListParserTests
             HEAD 1111111
             branch refs/heads/dev
 
-            worktree D:/Dev/test-project worktrees/188-tool
+            worktree D:/Dev/test-project worktrees/42-tool
             HEAD 2222222
-            branch refs/heads/issue/188-tool
+            branch refs/heads/issue/42-tool
 
             """;
 
@@ -26,8 +26,8 @@ public sealed class WorktreeListParserTests
         await Assert.That(entries.Count).IsEqualTo(2);
         await Assert.That(entries[0].Path).IsEqualTo("D:/Dev/test-project");
         await Assert.That(entries[0].Branch).IsEqualTo("dev");
-        await Assert.That(entries[1].Path).IsEqualTo("D:/Dev/test-project worktrees/188-tool");
-        await Assert.That(entries[1].Branch).IsEqualTo("issue/188-tool");
+        await Assert.That(entries[1].Path).IsEqualTo("D:/Dev/test-project worktrees/42-tool");
+        await Assert.That(entries[1].Branch).IsEqualTo("issue/42-tool");
     }
 
     [Test]

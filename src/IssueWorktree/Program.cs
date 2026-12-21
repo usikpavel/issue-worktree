@@ -95,7 +95,7 @@ static Command BuildStatusCommand(WorktreeSettings settings)
 static Command BuildCleanTempCommand(WorktreeSettings settings)
 {
     var command = new Command("clean-temp", "Remove old files from the Temp directory of a task worktree.");
-    var number = new Argument<string>("number") { Description = "Task number: 199." };
+    var number = new Argument<string>("number") { Description = "Task number: 42." };
     var olderThan = new Option<int>("--older-than")
     {
         Description = "How many days to keep files (default 7).",
@@ -166,7 +166,7 @@ static Command BuildPruneCommand(WorktreeSettings settings)
 static Command BuildStartCommand(WorktreeSettings settings)
 {
     var command = new Command("start", "Create a task workspace: branch, worktree, task file, build.");
-    var number = new Argument<string>("number") { Description = "Task number: 188 or 188.2." };
+    var number = new Argument<string>("number") { Description = "Task number: 42 or 42.2." };
     var slug = new Option<string?>("--slug") { Description = "Slug of the branch and directory: 2-3 English words (default - transliteration of the title)." };
     var branch = new Option<string?>("--branch") { Description = "Branch name (default - issue/<NNN>-<slug>)." };
     var noBuild = new Option<bool>("--no-build") { Description = "Do not build the tree." };
@@ -385,7 +385,7 @@ static Command BuildAcceptCommand(WorktreeSettings settings)
 static Command BuildPathCommand(WorktreeSettings settings)
 {
     var command = new Command("path", "Path of a task worktree and the root value for Serena calls.");
-    var number = new Argument<string>("number") { Description = "Task number: 188 or 188.2." };
+    var number = new Argument<string>("number") { Description = "Task number: 42 or 42.2." };
     var repo = RepoOption();
     var baseBranch = BaseOption(settings);
     var worktreesRoot = WorktreesRootOption();

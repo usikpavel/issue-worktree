@@ -15,7 +15,7 @@ public sealed class PruneTests
         using var repo = new TempGitRepo();
         repo.Write("AGENTS.md", "# test\n");
         repo.Commit("init");
-        var worktreePath = repo.CreateWorktree("issue/191-test", "191-test");
+        var worktreePath = repo.CreateWorktree("issue/45-test", "45-test");
 
         Directory.Delete(worktreePath, recursive: true);
 

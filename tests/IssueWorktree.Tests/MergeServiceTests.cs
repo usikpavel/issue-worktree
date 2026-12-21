@@ -12,28 +12,28 @@ public sealed class MergeServiceTests
     public async Task Merges_Clean_Worktree_With_NoFf()
     {
         using var repo = CreateRepo();
-        var worktreePath = repo.CreateWorktree("issue/194-test", "194-test");
+        var worktreePath = repo.CreateWorktree("issue/48-test", "48-test");
         CommitFeature(worktreePath);
 
         var result = await Service(repo).MergeAsync(
-            "194", allowBehind: false, showAllowBehindHint: true, dryRun: false, CancellationToken.None);
+            "48", allowBehind: false, showAllowBehindHint: true, dryRun: false, CancellationToken.None);
 
         await Assert.That(result.AlreadyMerged).IsFalse();
         await Assert.That(result.Ahead).IsEqualTo(1);
         await Assert.That(result.MergeCommit.Length > 0).IsTrue();
         await Assert.That(File.Exists(Path.Combine(repo.Root, "feature.txt"))).IsTrue();
-        await Assert.That(repo.Git("log", "--merges", "-1", "--pretty=%s")).Contains("issue/194-test");
-        repo.Git("merge-base", "--is-ancestor", "issue/194-test", "main");
+        await Assert.That(repo.Git("log", "--merges", "-1", "--pretty=%s")).Contains("issue/48-test");
+        repo.Git("merge-base", "--is-ancestor", "issue/48-test", "main");
     }
 
     [Test]
     public async Task Already_Merged_When_No_Own_Commits()
     {
         using var repo = CreateRepo();
-        repo.CreateWorktree("issue/194-test", "194-test");
+        repo.CreateWorktree("issue/48-test", "48-test");
 
         var result = await Service(repo).MergeAsync(
-            "194", allowBehind: false, showAllowBehindHint: true, dryRun: false, CancellationToken.None);
+            "48", allowBehind: false, showAllowBehindHint: true, dryRun: false, CancellationToken.None);
 
         await Assert.That(result.AlreadyMerged).IsTrue();
         await Assert.That(result.DryRun).IsFalse();
@@ -44,12 +44,12 @@ public sealed class MergeServiceTests
     public async Task Already_Merged_When_Branch_Is_Behind_Base()
     {
         using var repo = CreateRepo();
-        repo.CreateWorktree("issue/194-test", "194-test");
+        repo.CreateWorktree("issue/48-test", "48-test");
         repo.Write("main.txt", "main move\n");
         repo.Commit("main move");
 
         var result = await Service(repo).MergeAsync(
-            "194", allowBehind: false, showAllowBehindHint: false, dryRun: false, CancellationToken.None);
+            "48", allowBehind: false, showAllowBehindHint: false, dryRun: false, CancellationToken.None);
 
         await Assert.That(result.AlreadyMerged).IsTrue();
         await Assert.That(result.Ahead).IsEqualTo(0);
@@ -60,15 +60,15 @@ public sealed class MergeServiceTests
     public async Task Behind_Hint_Shows_Allow_Behind_Only_For_Merge()
     {
         using var repo = CreateRepo();
-        var worktreePath = repo.CreateWorktree("issue/194-test", "194-test");
+        var worktreePath = repo.CreateWorktree("issue/48-test", "48-test");
         CommitFeature(worktreePath);
         repo.Write("main.txt", "main move\n");
         repo.Commit("main move");
 
         var accept = await CatchAsync(() => Service(repo).MergeAsync(
-            "194", allowBehind: false, showAllowBehindHint: false, dryRun: false, CancellationToken.None));
+            "48", allowBehind: false, showAllowBehindHint: false, dryRun: false, CancellationToken.None));
         var merge = await CatchAsync(() => Service(repo).MergeAsync(
-            "194", allowBehind: false, showAllowBehindHint: true, dryRun: false, CancellationToken.None));
+            "48", allowBehind: false, showAllowBehindHint: true, dryRun: false, CancellationToken.None));
 
         await Assert.That(accept).IsNotNull();
         await Assert.That(accept!.Message.Contains("--allow-behind")).IsFalse();
@@ -80,11 +80,11 @@ public sealed class MergeServiceTests
     public async Task Refuses_Dirty_Default_Tree()
     {
         using var repo = CreateRepo();
-        repo.CreateWorktree("issue/194-test", "194-test");
+        repo.CreateWorktree("issue/48-test", "48-test");
         File.WriteAllText(Path.Combine(repo.Root, "dirty.txt"), "dirty");
 
         var exception = await CatchAsync(() => Service(repo)
-            .MergeAsync("194", allowBehind: false, showAllowBehindHint: true, dryRun: false, CancellationToken.None));
+            .MergeAsync("48", allowBehind: false, showAllowBehindHint: true, dryRun: false, CancellationToken.None));
 
         await Assert.That(exception).IsNotNull();
         await Assert.That(exception!.Code).IsEqualTo(2);
@@ -94,11 +94,11 @@ public sealed class MergeServiceTests
     public async Task Refuses_Dirty_Task_Worktree()
     {
         using var repo = CreateRepo();
-        var worktreePath = repo.CreateWorktree("issue/194-test", "194-test");
+        var worktreePath = repo.CreateWorktree("issue/48-test", "48-test");
         File.WriteAllText(Path.Combine(worktreePath, "dirty.txt"), "dirty");
 
         var exception = await CatchAsync(() => Service(repo)
-            .MergeAsync("194", allowBehind: false, showAllowBehindHint: true, dryRun: false, CancellationToken.None));
+            .MergeAsync("48", allowBehind: false, showAllowBehindHint: true, dryRun: false, CancellationToken.None));
 
         await Assert.That(exception).IsNotNull();
         await Assert.That(exception!.Code).IsEqualTo(2);
@@ -108,19 +108,19 @@ public sealed class MergeServiceTests
     public async Task Refuses_Behind_Without_Flag_And_Merges_With_It()
     {
         using var repo = CreateRepo();
-        var worktreePath = repo.CreateWorktree("issue/194-test", "194-test");
+        var worktreePath = repo.CreateWorktree("issue/48-test", "48-test");
         CommitFeature(worktreePath);
 
         repo.Write("main.txt", "main move\n");
         repo.Commit("main move");
 
         var exception = await CatchAsync(() => Service(repo)
-            .MergeAsync("194", allowBehind: false, showAllowBehindHint: true, dryRun: false, CancellationToken.None));
+            .MergeAsync("48", allowBehind: false, showAllowBehindHint: true, dryRun: false, CancellationToken.None));
         await Assert.That(exception).IsNotNull();
         await Assert.That(exception!.Code).IsEqualTo(2);
 
         var result = await Service(repo)
-            .MergeAsync("194", allowBehind: true, showAllowBehindHint: true, dryRun: false, CancellationToken.None);
+            .MergeAsync("48", allowBehind: true, showAllowBehindHint: true, dryRun: false, CancellationToken.None);
         await Assert.That(result.AlreadyMerged).IsFalse();
         await Assert.That(File.Exists(Path.Combine(repo.Root, "feature.txt"))).IsTrue();
     }
@@ -129,11 +129,11 @@ public sealed class MergeServiceTests
     public async Task Dry_Run_Does_Not_Merge()
     {
         using var repo = CreateRepo();
-        var worktreePath = repo.CreateWorktree("issue/194-test", "194-test");
+        var worktreePath = repo.CreateWorktree("issue/48-test", "48-test");
         CommitFeature(worktreePath);
 
         var result = await Service(repo)
-            .MergeAsync("194", allowBehind: false, showAllowBehindHint: true, dryRun: true, CancellationToken.None);
+            .MergeAsync("48", allowBehind: false, showAllowBehindHint: true, dryRun: true, CancellationToken.None);
 
         await Assert.That(result.DryRun).IsTrue();
         await Assert.That(result.Ahead).IsEqualTo(1);
@@ -145,11 +145,11 @@ public sealed class MergeServiceTests
     public async Task Refuses_When_Default_Tree_Is_Not_On_Base()
     {
         using var repo = CreateRepo();
-        repo.CreateWorktree("issue/194-test", "194-test");
+        repo.CreateWorktree("issue/48-test", "48-test");
         repo.Git("checkout", "-b", "feature-base");
 
         var exception = await CatchAsync(() => Service(repo)
-            .MergeAsync("194", allowBehind: false, showAllowBehindHint: true, dryRun: false, CancellationToken.None));
+            .MergeAsync("48", allowBehind: false, showAllowBehindHint: true, dryRun: false, CancellationToken.None));
 
         await Assert.That(exception).IsNotNull();
         await Assert.That(exception!.Code).IsEqualTo(2);
@@ -159,16 +159,16 @@ public sealed class MergeServiceTests
     public async Task Refuses_When_Worktree_Holds_Another_Task_Branch()
     {
         using var repo = CreateRepo();
-        var worktreePath = repo.CreateWorktree("issue/193-test", "193-test");
-        repo.Git("-C", worktreePath, "switch", "-c", "issue/194-other");
+        var worktreePath = repo.CreateWorktree("issue/47-test", "47-test");
+        repo.Git("-C", worktreePath, "switch", "-c", "issue/48-other");
         CommitFeature(worktreePath);
 
         var exception = await CatchAsync(() => Service(repo)
-            .MergeAsync("193", allowBehind: false, showAllowBehindHint: true, dryRun: false, CancellationToken.None));
+            .MergeAsync("47", allowBehind: false, showAllowBehindHint: true, dryRun: false, CancellationToken.None));
 
         await Assert.That(exception).IsNotNull();
         await Assert.That(exception!.Code).IsEqualTo(2);
-        await Assert.That(exception.Message).Contains("issue/194-other");
+        await Assert.That(exception.Message).Contains("issue/48-other");
         await Assert.That(File.Exists(Path.Combine(repo.Root, "feature.txt"))).IsFalse();
     }
 
@@ -180,7 +180,7 @@ public sealed class MergeServiceTests
         repo.Write("Issues/Review/old.md", "task file\n");
         repo.Commit("init");
 
-        var worktreePath = repo.CreateWorktree("issue/194-test", "194-test");
+        var worktreePath = repo.CreateWorktree("issue/48-test", "48-test");
         WriteAndCommit(worktreePath, "Issues/Review/new.md", "task file\n", "add review file");
 
         Directory.CreateDirectory(Path.Combine(repo.Root, "Issues", "Done"));
@@ -188,7 +188,7 @@ public sealed class MergeServiceTests
         repo.Commit("move review to done");
 
         var result = await Service(repo).MergeAsync(
-            "194", allowBehind: true, showAllowBehindHint: true, dryRun: false, CancellationToken.None);
+            "48", allowBehind: true, showAllowBehindHint: true, dryRun: false, CancellationToken.None);
 
         await Assert.That(result.AlreadyMerged).IsFalse();
         await Assert.That(File.Exists(Path.Combine(repo.Root, "Issues", "Review", "new.md"))).IsTrue();

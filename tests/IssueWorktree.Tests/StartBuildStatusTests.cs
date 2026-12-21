@@ -17,7 +17,7 @@ public sealed class StartBuildStatusTests
         var service = Service(repo);
 
         var result = await service.StartAsync(
-            "192", "app", null, repo.WorktreesRoot, noBuild: false, CancellationToken.None);
+            "46", "app", null, repo.WorktreesRoot, noBuild: false, CancellationToken.None);
 
         await Assert.That(result.Language).IsEqualTo("dotnet");
         await Assert.That(result.Build.Status).IsEqualTo(BuildStatus.Skipped);
@@ -32,7 +32,7 @@ public sealed class StartBuildStatusTests
         var service = Service(repo);
 
         var result = await service.StartAsync(
-            "192", "app", null, repo.WorktreesRoot, noBuild: false, CancellationToken.None);
+            "46", "app", null, repo.WorktreesRoot, noBuild: false, CancellationToken.None);
 
         await Assert.That(result.Language).IsEqualTo("python");
         await Assert.That(result.Build.Status).IsEqualTo(BuildStatus.NotNeeded);
@@ -47,7 +47,7 @@ public sealed class StartBuildStatusTests
         var service = Service(repo);
 
         var result = await service.StartAsync(
-            "192", "app", null, repo.WorktreesRoot, noBuild: true, CancellationToken.None);
+            "46", "app", null, repo.WorktreesRoot, noBuild: true, CancellationToken.None);
 
         await Assert.That(result.Build.Status).IsEqualTo(BuildStatus.Skipped);
         await Assert.That(result.Warnings.Count).IsEqualTo(1);
@@ -60,7 +60,7 @@ public sealed class StartBuildStatusTests
         var service = Service(repo);
 
         var error = await CatchLanguageAsync(() => service.StartAsync(
-            "192", "app", null, repo.WorktreesRoot, noBuild: true, CancellationToken.None));
+            "46", "app", null, repo.WorktreesRoot, noBuild: true, CancellationToken.None));
 
         await Assert.That(error).IsNotNull();
         await Assert.That(error!.Code).IsEqualTo(2);
@@ -86,7 +86,7 @@ public sealed class StartBuildStatusTests
         var service = Service(repo);
 
         var result = await service.StartAsync(
-            "192", "app", null, repo.WorktreesRoot, noBuild: false, CancellationToken.None);
+            "46", "app", null, repo.WorktreesRoot, noBuild: false, CancellationToken.None);
 
         await Assert.That(result.Language).IsEqualTo("python");
         await Assert.That(result.Build.Status).IsEqualTo(BuildStatus.NotNeeded);
@@ -100,7 +100,7 @@ public sealed class StartBuildStatusTests
         var service = Service(repo);
 
         var result = await service.StartAsync(
-            "192", "app", null, repo.WorktreesRoot, noBuild: false, CancellationToken.None);
+            "46", "app", null, repo.WorktreesRoot, noBuild: false, CancellationToken.None);
         var json = JsonOutput.Serialize(result);
 
         await Assert.That(json).Contains("\"language\": \"dotnet\"");
@@ -112,7 +112,7 @@ public sealed class StartBuildStatusTests
     {
         var repo = new TempGitRepo();
         repo.Write("AGENTS.md", "# test\n");
-        repo.Write("Issues/Backlog/192. Feat - app.md", "# 192. Feat - app\n");
+        repo.Write("Issues/Backlog/46. Feat - app.md", "# 46. Feat - app\n");
         foreach (var file in files)
         {
             repo.Write(file, "{}");

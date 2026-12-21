@@ -77,7 +77,7 @@ public static class StartCommand
             lines.Add($"serena=after build, use root=\"{result.Root}\"");
             if (result.SlugAuto)
             {
-                lines.Add("slug=auto (from the title; for new tasks pass --slug as 2-3 English words: 189-issue-viewer)");
+                lines.Add("slug=auto (from the title; for new tasks pass --slug as 2-3 English words: 42-issue-viewer)");
             }
 
             lines.AddRange(result.Build.Errors.Select(error => $"  {error}"));

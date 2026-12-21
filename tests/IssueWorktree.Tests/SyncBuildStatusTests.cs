@@ -13,12 +13,12 @@ public sealed class SyncBuildStatusTests
     public async Task Python_tree_is_not_needed_without_warning()
     {
         using var repo = CreateRepo("pyproject.toml");
-        repo.CreateWorktree("issue/194-test", "194-test");
+        repo.CreateWorktree("issue/48-test", "48-test");
         repo.Write("shared.txt", "main moved\n");
         repo.Commit("main move");
 
         var result = await Service(repo).SyncAsync(
-            "194", null, abort: false, noBuild: false, CancellationToken.None);
+            "48", null, abort: false, noBuild: false, CancellationToken.None);
 
         await Assert.That(result.Language).IsEqualTo("python");
         await Assert.That(result.Build.Status).IsEqualTo(BuildStatus.NotNeeded);
@@ -29,12 +29,12 @@ public sealed class SyncBuildStatusTests
     public async Task Dotnet_tree_without_build_command_is_skipped_with_warning()
     {
         using var repo = CreateRepo("App.slnx");
-        repo.CreateWorktree("issue/194-test", "194-test");
+        repo.CreateWorktree("issue/48-test", "48-test");
         repo.Write("shared.txt", "main moved\n");
         repo.Commit("main move");
 
         var result = await Service(repo).SyncAsync(
-            "194", null, abort: false, noBuild: false, CancellationToken.None);
+            "48", null, abort: false, noBuild: false, CancellationToken.None);
 
         await Assert.That(result.Language).IsEqualTo("dotnet");
         await Assert.That(result.Build.Status).IsEqualTo(BuildStatus.Skipped);
@@ -45,10 +45,10 @@ public sealed class SyncBuildStatusTests
     public async Task Already_up_to_date_reports_unknown_language_and_no_warning()
     {
         using var repo = CreateRepo("App.slnx");
-        repo.CreateWorktree("issue/194-test", "194-test");
+        repo.CreateWorktree("issue/48-test", "48-test");
 
         var result = await Service(repo).SyncAsync(
-            "194", null, abort: false, noBuild: false, CancellationToken.None);
+            "48", null, abort: false, noBuild: false, CancellationToken.None);
 
         await Assert.That(result.AlreadyUpToDate).IsTrue();
         await Assert.That(result.Language).IsEqualTo(LanguageDetector.Unknown);

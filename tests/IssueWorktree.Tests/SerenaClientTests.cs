@@ -43,7 +43,7 @@ public sealed class SerenaClientTests
                     UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
             }
 
-            const string path = @"D:\Dev_AiAgent\.my_harness worktrees\72-example";
+            const string path = @"D:\work\.sample worktrees\42-example";
             var client = new SerenaClient(launcher);
 
             var run = await client.RunAsync(["stop", path], CancellationToken.None);

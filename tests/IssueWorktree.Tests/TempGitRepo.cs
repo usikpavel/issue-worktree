@@ -40,7 +40,7 @@ internal sealed class TempGitRepo : IDisposable
         Git("commit", "-m", message);
     }
 
-    public string CreateWorktree(string branch, string directoryName = "188-test")
+    public string CreateWorktree(string branch, string directoryName = "42-test")
     {
         var path = Path.Combine(WorktreesRoot, directoryName);
         Git("worktree", "add", "-b", branch, path, "main");

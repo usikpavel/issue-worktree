@@ -12,13 +12,13 @@ public sealed class SyncServiceTests
     public async Task Merges_Base_Into_Worktree()
     {
         using var repo = CreateRepo();
-        var worktreePath = repo.CreateWorktree("issue/194-test", "194-test");
+        var worktreePath = repo.CreateWorktree("issue/48-test", "48-test");
 
         repo.Write("shared.txt", "main moved\n");
         repo.Commit("main move");
 
         var result = await Service(repo).SyncAsync(
-            "194", null, abort: false, noBuild: true, CancellationToken.None);
+            "48", null, abort: false, noBuild: true, CancellationToken.None);
 
         await Assert.That(result.Merged).IsTrue();
         await Assert.That(result.AlreadyUpToDate).IsFalse();
@@ -31,10 +31,10 @@ public sealed class SyncServiceTests
     public async Task Already_Up_To_Date()
     {
         using var repo = CreateRepo();
-        repo.CreateWorktree("issue/194-test", "194-test");
+        repo.CreateWorktree("issue/48-test", "48-test");
 
         var result = await Service(repo).SyncAsync(
-            "194", null, abort: false, noBuild: true, CancellationToken.None);
+            "48", null, abort: false, noBuild: true, CancellationToken.None);
 
         await Assert.That(result.AlreadyUpToDate).IsTrue();
         await Assert.That(result.Merged).IsFalse();
@@ -45,11 +45,11 @@ public sealed class SyncServiceTests
     public async Task Refuses_Dirty_Worktree()
     {
         using var repo = CreateRepo();
-        var worktreePath = repo.CreateWorktree("issue/194-test", "194-test");
+        var worktreePath = repo.CreateWorktree("issue/48-test", "48-test");
         File.WriteAllText(Path.Combine(worktreePath, "dirty.txt"), "dirty");
 
         var exception = await CatchAsync(() => Service(repo).SyncAsync(
-            "194", null, abort: false, noBuild: true, CancellationToken.None));
+            "48", null, abort: false, noBuild: true, CancellationToken.None));
 
         await Assert.That(exception).IsNotNull();
         await Assert.That(exception!.Code).IsEqualTo(2);
@@ -59,7 +59,7 @@ public sealed class SyncServiceTests
     public async Task Conflict_Leaves_Merge_And_Abort_Restores()
     {
         using var repo = CreateRepo();
-        var worktreePath = repo.CreateWorktree("issue/194-test", "194-test");
+        var worktreePath = repo.CreateWorktree("issue/48-test", "48-test");
         var shared = Path.Combine(worktreePath, "shared.txt");
 
         File.WriteAllText(shared, "branch moved\n");
@@ -68,7 +68,7 @@ public sealed class SyncServiceTests
         repo.Commit("main move");
 
         var exception = await CatchAsync(() => Service(repo).SyncAsync(
-            "194", null, abort: false, noBuild: true, CancellationToken.None));
+            "48", null, abort: false, noBuild: true, CancellationToken.None));
 
         await Assert.That(exception).IsNotNull();
         await Assert.That(exception!.Code).IsEqualTo(2);
@@ -76,7 +76,7 @@ public sealed class SyncServiceTests
             .IsEqualTo(0);
 
         var aborted = await Service(repo).SyncAsync(
-            "194", null, abort: true, noBuild: true, CancellationToken.None);
+            "48", null, abort: true, noBuild: true, CancellationToken.None);
 
         await Assert.That(aborted.Aborted).IsTrue();
         await Assert.That(repo.TryGit("-C", worktreePath, "rev-parse", "-q", "--verify", "MERGE_HEAD").ExitCode)
@@ -101,15 +101,15 @@ public sealed class SyncServiceTests
     public async Task Refuses_When_Worktree_Holds_Another_Task_Branch()
     {
         using var repo = CreateRepo();
-        var worktreePath = repo.CreateWorktree("issue/193-test", "193-test");
-        repo.Git("-C", worktreePath, "switch", "-c", "issue/194-other");
+        var worktreePath = repo.CreateWorktree("issue/47-test", "47-test");
+        repo.Git("-C", worktreePath, "switch", "-c", "issue/48-other");
 
         var exception = await CatchAsync(() => Service(repo).SyncAsync(
-            "193", null, abort: false, noBuild: true, CancellationToken.None));
+            "47", null, abort: false, noBuild: true, CancellationToken.None));
 
         await Assert.That(exception).IsNotNull();
         await Assert.That(exception!.Code).IsEqualTo(2);
-        await Assert.That(exception.Message).Contains("issue/194-other");
+        await Assert.That(exception.Message).Contains("issue/48-other");
     }
 
     [Test]
@@ -120,7 +120,7 @@ public sealed class SyncServiceTests
         repo.Write("Issues/Review/old.md", "task file\n");
         repo.Commit("init");
 
-        var worktreePath = repo.CreateWorktree("issue/194-test", "194-test");
+        var worktreePath = repo.CreateWorktree("issue/48-test", "48-test");
 
         Directory.CreateDirectory(Path.Combine(repo.Root, "Issues", "Done"));
         repo.Git("mv", "Issues/Review/old.md", "Issues/Done/old.md");
@@ -129,7 +129,7 @@ public sealed class SyncServiceTests
         WriteAndCommit(worktreePath, "Issues/Review/new.md", "task file\n", "add review file");
 
         var result = await Service(repo).SyncAsync(
-            "194", null, abort: false, noBuild: true, CancellationToken.None);
+            "48", null, abort: false, noBuild: true, CancellationToken.None);
 
         await Assert.That(result.Merged).IsTrue();
         await Assert.That(File.Exists(Path.Combine(worktreePath, "Issues", "Review", "new.md"))).IsTrue();

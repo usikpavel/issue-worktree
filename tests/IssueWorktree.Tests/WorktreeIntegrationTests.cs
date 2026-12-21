@@ -16,12 +16,12 @@ public sealed class WorktreeIntegrationTests
         repo.Write("AGENTS.md", "# test\n");
         repo.Commit("init");
 
-        var worktreePath = repo.CreateWorktree("issue/188-test");
+        var worktreePath = repo.CreateWorktree("issue/42-test");
         var scanner = new WorktreeScanner(new GitClient(repo.Root), "main");
 
         var entry = await ReadOnlyWorktreeAsync(scanner, repo);
-        await Assert.That(entry.Branch).IsEqualTo("issue/188-test");
-        await Assert.That(entry.IssueNumber).IsEqualTo(188);
+        await Assert.That(entry.Branch).IsEqualTo("issue/42-test");
+        await Assert.That(entry.IssueNumber).IsEqualTo(42);
         await Assert.That(entry.State).IsEqualTo(WorktreeState.CanClose);
         await Assert.That(entry.Ahead).IsEqualTo(0);
 
@@ -48,7 +48,7 @@ public sealed class WorktreeIntegrationTests
         repo.Write(".gitignore", "bin/\n");
         repo.Commit("init");
 
-        var worktreePath = repo.CreateWorktree("issue/189-test", "189-test");
+        var worktreePath = repo.CreateWorktree("issue/43-test", "43-test");
         Directory.CreateDirectory(Path.Combine(worktreePath, "bin"));
         File.WriteAllText(Path.Combine(worktreePath, "bin", "artifact.dll"), "binary");
 
@@ -65,7 +65,7 @@ public sealed class WorktreeIntegrationTests
         using var repo = new TempGitRepo();
         repo.Write("AGENTS.md", "# test\n");
         repo.Commit("init");
-        repo.CreateWorktree("issue/190-test", "190-test");
+        repo.CreateWorktree("issue/44-test", "44-test");
 
         repo.Write("new.txt", "base moved");
         repo.Commit("base move");
@@ -86,9 +86,9 @@ public sealed class WorktreeIntegrationTests
         repo.Commit("init");
 
         var customRoot = Path.Combine(repo.Root, "custom worktrees");
-        var worktreePath = Path.Combine(customRoot, "35-test");
+        var worktreePath = Path.Combine(customRoot, "45-test");
         Directory.CreateDirectory(customRoot);
-        repo.Git("worktree", "add", "-b", "issue/35-test", worktreePath, "main");
+        repo.Git("worktree", "add", "-b", "issue/45-test", worktreePath, "main");
 
         var packageDirectory = Directory.CreateTempSubdirectory("worktree-package-").FullName;
         var localDirectory = Directory.CreateTempSubdirectory("worktree-local-").FullName;

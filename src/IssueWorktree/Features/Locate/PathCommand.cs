@@ -26,7 +26,7 @@ public static class PathCommand
     {
         if (!TryParseNumber(number, out var id))
         {
-            Console.Error.WriteLine($"issue-worktree: invalid task number: <{number}> (expected 188 or 188.2)");
+            Console.Error.WriteLine($"issue-worktree: invalid task number: <{number}> (expected 42 or 42.2)");
             return 1;
         }
 

@@ -17,7 +17,7 @@ public sealed class TitleSlugTests
     [Test]
     public async Task Strips_Number_And_Category()
     {
-        await Assert.That(TitleSlug.FromTitle("# 188. Feat — инструмент работы с worktree"))
+        await Assert.That(TitleSlug.FromTitle("# 42. Feat — инструмент работы с worktree"))
             .IsEqualTo("instrument-raboty-s-worktree");
         await Assert.That(TitleSlug.FromTitle("Bug — prune прокси без конфига Serena"))
             .IsEqualTo("prune-proksi-bez-konfiga-serena");
