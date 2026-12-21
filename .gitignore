@@ -1,0 +1,13 @@
+bin/
+obj/
+artifacts/
+nupkg/
+.tools/
+.nuget-test/
+TestResults/
+.vs/
+.vscode/
+.serena/
+.idea/
+*.user
+*.suo

@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-test-pack-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build
+        run: dotnet build IssueWorktree.slnx --configuration Release
+
+      - name: Test
+        run: dotnet test --project tests/IssueWorktree.Tests/IssueWorktree.Tests.csproj --configuration Release --no-build
+
+      - name: Pack
+        run: dotnet pack src/IssueWorktree/IssueWorktree.csproj --configuration Release --output nupkg
+
+      - name: Verify package layout
+        shell: pwsh
+        run: |
+          $tool = Get-ChildItem nupkg -Filter 'issue-worktree.*.nupkg' | Select-Object -First 1
+          if (-not $tool) { throw 'No issue-worktree nupkg found' }
+          if (Get-ChildItem nupkg -Filter '*.snupkg') { throw 'A symbols package is not published' }
+          $entries = tar -tf $tool.FullName
+          foreach ($required in 'tools/net10.0/any/issue-worktree.dll','tools/net10.0/any/appsettings.json','README.md','README.ru.md','LICENSE') {
+            if (-not ($entries -contains $required)) { throw "$required is missing from the package" }
+          }
+
+      - name: Install and run
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path src/IssueWorktree/IssueWorktree.csproj -Pattern '<Version>([^<]+)</Version>').Matches[0].Groups[1].Value
+          dotnet tool install --tool-path .tools issue-worktree --version $version --add-source nupkg
+          & .\.tools\issue-worktree.exe --version
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: nupkg-windows
+          path: nupkg/*.nupkg
+          retention-days: 14
+
+  build-test-pack-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build
+        run: dotnet build IssueWorktree.slnx --configuration Release
+
+      - name: Test
+        run: dotnet test --project tests/IssueWorktree.Tests/IssueWorktree.Tests.csproj --configuration Release --no-build
+
+      - name: Pack
+        run: dotnet pack src/IssueWorktree/IssueWorktree.csproj --configuration Release --output nupkg
+
+      - name: Verify package layout
+        shell: bash
+        run: |
+          tool=$(ls nupkg/issue-worktree.*.nupkg | head -n 1)
+          test -n "$tool"
+          if ls nupkg/*.snupkg >/dev/null 2>&1; then echo 'A symbols package is not published'; exit 1; fi
+          entries=$(unzip -Z1 "$tool")
+          for required in tools/net10.0/any/issue-worktree.dll tools/net10.0/any/appsettings.json README.md README.ru.md LICENSE; do
+            echo "$entries" | grep -qx "$required"
+          done
+
+      - name: Install and run
+        shell: bash
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/IssueWorktree/IssueWorktree.csproj | head -n 1)
+          dotnet tool install --tool-path .tools issue-worktree --version "$version" --add-source nupkg
+          ./.tools/issue-worktree --version
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: nupkg-linux
+          path: nupkg/*.nupkg
+          retention-days: 14

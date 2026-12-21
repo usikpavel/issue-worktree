@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/IssueWorktree/IssueWorktree.csproj" />
+  <Project Path="tests/IssueWorktree.Tests/IssueWorktree.Tests.csproj" />
+</Solution>
