@@ -1,0 +1,331 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1440 640" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111c33"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa"/>
+    </marker>
+    <style>
+      .card { fill: #111b2e; stroke: #24324a; stroke-width: 1.5; }
+      .muted-card { fill: #0d1424; stroke: #1f2a3d; stroke-width: 1.5; }
+      .mono { font-family: Consolas, 'Courier New', monospace; }
+
+      /* One loop = 18.1 s: 15.1 s story + ~3 s hold on the final frame, then it starts over. */
+      .appear { opacity: 0; }
+      .draw { stroke-dasharray: 100; stroke-dashoffset: 100; }
+
+      #cmd-start { animation: ap17 18.1s linear infinite; }
+      #cmd-start-hide { animation: hd77 18.1s linear infinite; }
+      #worktrees { animation: ap28 18.1s linear infinite; }
+      #worktrees-hide { animation: hd138 18.1s linear infinite; }
+      #card42 { animation: ap28 18.1s linear infinite; }
+      #card42-hide { animation: hd105 18.1s linear infinite; }
+      #card43 { animation: ap65 18.1s linear infinite; }
+      #card43-hide { animation: hd138 18.1s linear infinite; }
+      #cmd-accept { animation: ap96 18.1s linear infinite; }
+      #cmd-accept-hide { animation: hd146 18.1s linear infinite; }
+      #note { animation: ap29 18.1s linear infinite; }
+
+      #task42-inner { animation: sl05 18.1s linear infinite; }
+      #task43-inner { animation: sl42 18.1s linear infinite; }
+      #task42-outer { animation: sl86 18.1s linear infinite; }
+      #task43-outer { animation: sl115 18.1s linear infinite; }
+
+      #start-text-42 { animation: th53 18.1s linear infinite; }
+      #start-text-43 { opacity: 0; animation: ts57 18.1s linear infinite; }
+      #accept-text-42 { animation: th126 18.1s linear infinite; }
+      #accept-text-43 { opacity: 0; animation: ts130 18.1s linear infinite; }
+
+      /* Git branches panel */
+      #branch42-line { animation: dr28 18.1s linear infinite; }
+      #branch42-merge { animation: dr96 18.1s linear infinite; }
+      #branch43-line { animation: dr65 18.1s linear infinite; }
+      #branch43-merge { animation: dr130 18.1s linear infinite; }
+      #branch42-hide { animation: hd105 18.1s linear infinite; }
+      #branch43-hide { animation: hd138 18.1s linear infinite; }
+      #branch42-label { animation: ap28 18.1s linear infinite; }
+      #branch43-label { animation: ap65 18.1s linear infinite; }
+      #commit42a { animation: ap35 18.1s linear infinite; }
+      #commit43a { animation: ap72 18.1s linear infinite; }
+      #merge42dot { animation: ap101 18.1s linear infinite; }
+      #merge43dot { animation: ap135 18.1s linear infinite; }
+
+      /* Fade layer over everything: fades out in the first 0.5 s and fades in over the last 0.5 s. */
+      #fade { animation: fd 18.1s linear infinite; }
+
+      /* Keyframes: the event runs from the first percent to the second, then holds until 100%. */
+      @keyframes ap17 {
+        0%, 9.39% { opacity: 0; transform: translateY(10px); animation-timing-function: ease-out; }
+        12.15%, 100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes ap28 {
+        0%, 15.47% { opacity: 0; transform: translateY(10px); animation-timing-function: ease-out; }
+        18.23%, 100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes ap29 {
+        0%, 16.02% { opacity: 0; transform: translateY(10px); animation-timing-function: ease-out; }
+        18.78%, 100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes ap35 {
+        0%, 19.34% { opacity: 0; transform: translateY(10px); animation-timing-function: ease-out; }
+        22.10%, 100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes ap65 {
+        0%, 35.91% { opacity: 0; transform: translateY(10px); animation-timing-function: ease-out; }
+        38.67%, 100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes ap72 {
+        0%, 39.78% { opacity: 0; transform: translateY(10px); animation-timing-function: ease-out; }
+        42.54%, 100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes ap96 {
+        0%, 53.04% { opacity: 0; transform: translateY(10px); animation-timing-function: ease-out; }
+        55.80%, 100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes ap101 {
+        0%, 55.80% { opacity: 0; transform: translateY(10px); animation-timing-function: ease-out; }
+        58.56%, 100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes ap135 {
+        0%, 74.59% { opacity: 0; transform: translateY(10px); animation-timing-function: ease-out; }
+        77.35%, 100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes hd77 {
+        0%, 42.54% { opacity: 1; animation-timing-function: ease-in; }
+        45.30%, 100% { opacity: 0; }
+      }
+      @keyframes hd105 {
+        0%, 58.01% { opacity: 1; animation-timing-function: ease-in; }
+        60.77%, 100% { opacity: 0; }
+      }
+      @keyframes hd138 {
+        0%, 76.24% { opacity: 1; animation-timing-function: ease-in; }
+        79.01%, 100% { opacity: 0; }
+      }
+      @keyframes hd146 {
+        0%, 80.66% { opacity: 1; animation-timing-function: ease-in; }
+        83.43%, 100% { opacity: 0; }
+      }
+      @keyframes dr28 {
+        0%, 15.47% { stroke-dashoffset: 100; animation-timing-function: ease-out; }
+        19.34%, 100% { stroke-dashoffset: 0; }
+      }
+      @keyframes dr65 {
+        0%, 35.91% { stroke-dashoffset: 100; animation-timing-function: ease-out; }
+        39.78%, 100% { stroke-dashoffset: 0; }
+      }
+      @keyframes dr96 {
+        0%, 53.04% { stroke-dashoffset: 100; animation-timing-function: ease-out; }
+        56.91%, 100% { stroke-dashoffset: 0; }
+      }
+      @keyframes dr130 {
+        0%, 71.82% { stroke-dashoffset: 100; animation-timing-function: ease-out; }
+        75.69%, 100% { stroke-dashoffset: 0; }
+      }
+      @keyframes sl05 {
+        0%, 2.76% { transform: translateY(0); animation-timing-function: ease-in-out; }
+        6.63%, 100% { transform: translateY(70px); }
+      }
+      @keyframes sl42 {
+        0%, 23.20% { transform: translateY(0); animation-timing-function: ease-in-out; }
+        27.07%, 100% { transform: translateY(70px); }
+      }
+      @keyframes sl86 {
+        0%, 47.51% { transform: translateY(0); animation-timing-function: ease-in-out; }
+        51.38%, 100% { transform: translateY(70px); }
+      }
+      @keyframes sl115 {
+        0%, 63.54% { transform: translateY(0); animation-timing-function: ease-in-out; }
+        67.40%, 100% { transform: translateY(70px); }
+      }
+      @keyframes th53 {
+        0%, 29.28% { opacity: 1; animation-timing-function: ease; }
+        30.94%, 100% { opacity: 0; }
+      }
+      @keyframes th126 {
+        0%, 69.61% { opacity: 1; animation-timing-function: ease; }
+        71.27%, 100% { opacity: 0; }
+      }
+      @keyframes ts57 {
+        0%, 31.49% { opacity: 0; animation-timing-function: ease; }
+        33.15%, 100% { opacity: 1; }
+      }
+      @keyframes ts130 {
+        0%, 71.82% { opacity: 0; animation-timing-function: ease; }
+        73.48%, 100% { opacity: 1; }
+      }
+      @keyframes fd {
+        0% { opacity: 1; animation-timing-function: ease-out; }
+        2.76%, 97.24% { opacity: 0; animation-timing-function: ease-in; }
+        100% { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .appear, .hide, .draw, #task42-outer, #task43-outer, #task42-inner, #task43-inner,
+        #start-text-42, #start-text-43, #accept-text-42, #accept-text-43, #fade {
+          animation: none !important;
+        }
+        .appear { opacity: 1; transform: none; }
+        .hide { opacity: 0; }
+        .draw { stroke-dashoffset: 0; }
+        #task42-outer, #task43-outer, #task42-inner, #task43-inner { transform: translateY(70px); }
+        #start-text-42, #accept-text-42 { opacity: 0; }
+        #start-text-43, #accept-text-43 { opacity: 1; }
+      }
+    </style>
+  </defs>
+  <rect width="1440" height="640" rx="28" fill="url(#bg)"/>
+
+  <rect x="56" y="38" width="166" height="30" rx="15" fill="#1e293b" stroke="#334155"/>
+  <text x="139" y="58" text-anchor="middle" fill="#93c5fd" font-size="14" font-weight="600">issue-worktree</text>
+
+  <text x="56" y="112" fill="#f8fafc" font-size="32" font-weight="700">Where everything lives</text>
+  <text x="56" y="142" fill="#94a3b8" font-size="16">Worktrees live next to the repository, in a sibling folder: .&lt;repo&gt; worktrees</text>
+
+  <!-- Repository -->
+  <rect class="card" x="56" y="166" width="400" height="440" rx="16"/>
+  <text x="80" y="198" fill="#94a3b8" font-size="13" letter-spacing="1.2" font-weight="600">GIT REPOSITORY</text>
+  <text class="mono" x="80" y="230" fill="#e2e8f0" font-size="15">my-app/</text>
+  <text class="mono" x="80" y="254" fill="#94a3b8" font-size="14">├─ .git/</text>
+  <text class="mono" x="80" y="278" fill="#cbd5e1" font-size="14">├─ Issues/</text>
+  <text class="mono" x="108" y="302" fill="#94a3b8" font-size="14">├─ Backlog/</text>
+
+  <g id="task42-outer">
+    <g id="task42-inner">
+      <circle cx="146" cy="320" r="4" fill="#fbbf24"/>
+      <text class="mono" x="156" y="325" fill="#fbbf24" font-size="13">042. Feat - export report.md</text>
+    </g>
+  </g>
+  <g id="task43-outer">
+    <g id="task43-inner">
+      <circle cx="146" cy="344" r="4" fill="#c4b5fd"/>
+      <text class="mono" x="156" y="349" fill="#c4b5fd" font-size="13">043. Bug - fix login.md</text>
+    </g>
+  </g>
+
+  <text class="mono" x="108" y="373" fill="#94a3b8" font-size="14">├─ In Progress/</text>
+  <text class="mono" x="108" y="443" fill="#94a3b8" font-size="14">├─ Done/</text>
+  <text class="mono" x="80" y="516" fill="#94a3b8" font-size="14">└─ src/</text>
+  <text x="80" y="558" fill="#64748b" font-size="13">The task files are plain markdown:</text>
+  <text x="80" y="580" fill="#64748b" font-size="13">one file per task, named by number.</text>
+
+  <!-- Main tree: secondary -->
+  <rect class="muted-card" x="720" y="150" width="424" height="106" rx="16"/>
+  <text x="744" y="178" fill="#64748b" font-size="12" letter-spacing="1.2" font-weight="600">GIT: MAIN TREE</text>
+  <text class="mono" x="744" y="206" fill="#94a3b8" font-size="14">my-app/</text>
+  <text x="744" y="232" fill="#64748b" font-size="13">branch dev · stays as it is</text>
+
+  <!-- Start command: appears once after the first task moves to In Progress, hides after both are in work -->
+  <g id="cmd-start" class="appear">
+    <g id="cmd-start-hide" class="hide">
+      <line x1="474" y1="342" x2="706" y2="342" stroke="#60a5fa" stroke-width="3" marker-end="url(#arrow)"/>
+      <rect x="482" y="296" width="222" height="32" rx="9" fill="#172554" stroke="#1d4ed8"/>
+      <text id="start-text-42" class="mono" x="593" y="317" text-anchor="middle" fill="#bfdbfe" font-size="13">issue-worktree start <tspan fill="#fbbf24">42</tspan></text>
+      <text id="start-text-43" class="mono" x="593" y="317" text-anchor="middle" fill="#bfdbfe" font-size="13">issue-worktree start <tspan fill="#c4b5fd">43</tspan></text>
+    </g>
+  </g>
+
+  <!-- Worktrees root: appears with the first tree, removed with the last -->
+  <g id="worktrees" class="appear">
+    <g id="worktrees-hide" class="hide">
+      <rect class="card" x="720" y="274" width="424" height="288" rx="16" stroke="#2b4a7a"/>
+      <text x="744" y="306" fill="#93c5fd" font-size="13" letter-spacing="1.2" font-weight="600">WORKTREES ROOT — OUTSIDE THE REPO</text>
+      <text class="mono" x="744" y="336" fill="#f8fafc" font-size="15">.my-app worktrees/</text>
+    </g>
+  </g>
+
+  <!-- Worktree 42 -->
+  <g id="card42" class="appear">
+    <g id="card42-hide" class="hide">
+      <rect x="744" y="352" width="376" height="92" rx="12" fill="#211a0b" stroke="#f59e0b"/>
+      <text class="mono" x="762" y="378" fill="#fbbf24" font-size="14" font-weight="600">042-export-report/</text>
+      <rect x="942" y="362" width="160" height="22" rx="11" fill="#3a2a06"/>
+      <text class="mono" x="1022" y="377" text-anchor="middle" fill="#fde68a" font-size="11">issue/42-export-report</text>
+      <text class="mono" x="762" y="402" fill="#fde68a" font-size="12">Issues/In Progress/042. Feat - export report.md</text>
+      <text class="mono" x="762" y="424" fill="#d6d3d1" font-size="12">src/ · own copy · build=ok</text>
+    </g>
+  </g>
+
+  <!-- Worktree 43 -->
+  <g id="card43" class="appear">
+    <g id="card43-hide" class="hide">
+      <rect x="744" y="454" width="376" height="92" rx="12" fill="#16192e" stroke="#a78bfa"/>
+      <text class="mono" x="762" y="480" fill="#c4b5fd" font-size="14" font-weight="600">043-fix-login/</text>
+      <rect x="942" y="464" width="160" height="22" rx="11" fill="#2a2350"/>
+      <text class="mono" x="1022" y="479" text-anchor="middle" fill="#ddd6fe" font-size="11">issue/43-fix-login</text>
+      <text class="mono" x="762" y="504" fill="#ddd6fe" font-size="12">Issues/In Progress/043. Bug - fix login.md</text>
+      <text class="mono" x="762" y="526" fill="#cbd5e1" font-size="12">src/ · own copy · build=ok</text>
+    </g>
+  </g>
+
+  <!-- Accept command: appears after the first task moves to Done; arrow points to the worktree, like start -->
+  <g id="cmd-accept" class="appear">
+    <g id="cmd-accept-hide" class="hide">
+      <line x1="474" y1="342" x2="706" y2="342" stroke="#60a5fa" stroke-width="3" marker-end="url(#arrow)"/>
+      <rect x="476" y="296" width="236" height="32" rx="9" fill="#052e26" stroke="#059669"/>
+      <text id="accept-text-42" class="mono" x="594" y="317" text-anchor="middle" fill="#a7f3d0" font-size="12">issue-worktree accept <tspan fill="#fbbf24">42</tspan> --done</text>
+      <text id="accept-text-43" class="mono" x="594" y="317" text-anchor="middle" fill="#a7f3d0" font-size="12">issue-worktree accept <tspan fill="#c4b5fd">43</tspan> --done</text>
+    </g>
+  </g>
+
+  <!-- Git branches panel -->
+  <g id="git-panel">
+    <rect class="muted-card" x="1168" y="150" width="240" height="456" rx="16"/>
+    <text x="1190" y="178" fill="#64748b" font-size="12" letter-spacing="1.2" font-weight="600">GIT BRANCHES</text>
+    <text x="1190" y="204" fill="#94a3b8" font-size="11">dev</text>
+    <line x1="1190" y1="224" x2="1392" y2="224" stroke="#64748b" stroke-width="2"/>
+    <circle cx="1206" cy="224" r="5" fill="#cbd5e1"/>
+    <text x="1190" y="246" fill="#64748b" font-size="10">base</text>
+
+    <g id="branch42-group">
+      <g id="branch42-hide" class="hide">
+        <path id="branch42-line" class="draw" pathLength="100" d="M 1214 224 C 1228 224 1228 316 1244 316 L 1296 316" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+        <path id="branch42-merge" class="draw" pathLength="100" d="M 1296 316 C 1304 316 1308 306 1308 232" fill="none" stroke="#34d399" stroke-width="2.5"/>
+        <text id="branch42-label" class="appear mono" x="1242" y="298" fill="#fbbf24" font-size="11">issue/42</text>
+        <g id="commit42a" class="appear">
+          <circle cx="1254" cy="316" r="4.5" fill="#fbbf24"/>
+          <text x="1246" y="338" fill="#94a3b8" font-size="9">task</text>
+        </g>
+      </g>
+    </g>
+
+    <g id="branch43-group">
+      <g id="branch43-hide" class="hide">
+        <path id="branch43-line" class="draw" pathLength="100" d="M 1222 224 C 1236 224 1236 404 1252 404 L 1344 404" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
+        <path id="branch43-merge" class="draw" pathLength="100" d="M 1344 404 C 1352 404 1362 392 1362 232" fill="none" stroke="#34d399" stroke-width="2.5"/>
+        <text id="branch43-label" class="appear mono" x="1250" y="386" fill="#c4b5fd" font-size="11">issue/43</text>
+        <g id="commit43a" class="appear">
+          <circle cx="1276" cy="404" r="4.5" fill="#c4b5fd"/>
+          <text x="1268" y="426" fill="#94a3b8" font-size="9">task</text>
+        </g>
+      </g>
+    </g>
+
+    <g id="merge42dot" class="appear">
+      <circle cx="1308" cy="224" r="5" fill="#34d399"/>
+      <text x="1280" y="209" fill="#6ee7b7" font-size="9">merge 42</text>
+    </g>
+    <g id="merge43dot" class="appear">
+      <circle cx="1362" cy="224" r="5" fill="#34d399"/>
+      <text x="1332" y="209" fill="#6ee7b7" font-size="9">merge 43</text>
+    </g>
+
+    <circle cx="1198" cy="470" r="4" fill="#fbbf24"/>
+    <text x="1212" y="474" fill="#cbd5e1" font-size="11">issue/42 — task branch</text>
+    <circle cx="1198" cy="492" r="4" fill="#c4b5fd"/>
+    <text x="1212" y="496" fill="#cbd5e1" font-size="11">issue/43 — task branch</text>
+    <circle cx="1198" cy="514" r="4" fill="#34d399"/>
+    <text x="1212" y="518" fill="#cbd5e1" font-size="11">merge commit on dev</text>
+    <text x="1190" y="552" fill="#64748b" font-size="10">start: new branch from dev</text>
+    <text x="1190" y="570" fill="#64748b" font-size="10">accept --done: merge into dev</text>
+  </g>
+
+  <g id="note" class="appear">
+    <text x="720" y="590" fill="#94a3b8" font-size="14">One folder per task, named by number.</text>
+    <text x="720" y="612" fill="#94a3b8" font-size="14">The main tree stays free for the next task.</text>
+  </g>
+
+  <!-- Fade layer: covers the scene with the background while the loop jumps back to the start. -->
+  <rect id="fade" width="1440" height="640" rx="28" fill="url(#bg)" opacity="0"/>
+</svg>

@@ -17,6 +17,10 @@
 
 > **Сделан для [Solo .NET Harness](https://github.com/usikpavel/solo-dotnet-harness) и использует [issues-mcp](https://github.com/usikpavel/issues-mcp) (`Issues.Core`), чтобы находить файлы задач по номеру.**
 
+[![Схема issue-worktree: одна задача, одно дерево, одна ветка](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)
+
+*Нажмите на картинку, чтобы открыть анимацию в полном размере. На ней две задачи проходят путь от `Backlog` до `Done`: `start` создаёт дерево и ветку, `accept --done` вливает ветку, снимает дерево и переносит файл задачи в `Done`.*
+
 ## Что такое issue-worktree?
 
 `issue-worktree` управляет рабочим деревом задачи: начать, влить свежую базу, принять и закрыть.
@@ -50,6 +54,10 @@ issue-worktree собирает эти шаги в несколько коман
 - **Отчёт, который можно разобрать скриптом.** `issue-worktree status --json` перечисляет все
   деревья: ветка, ahead и behind, правки, размер `Temp/`, инстанс Serena и предупреждения (дерево
   с веткой другой задачи, невлитые ветки `issue/*`, деревья, отставшие от базы).
+
+[![Одна задача двумя способами: руками и через issue-worktree](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/before-after.png)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/before-after.png)
+
+*Нажмите на картинку, чтобы открыть её в полном размере. Слева — та же задача руками, справа — три команды инструмента.*
 
 ## Примеры
 

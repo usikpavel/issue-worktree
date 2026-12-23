@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111c33"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: Consolas, 'Courier New', monospace; }
+      .card { fill: #111b2e; stroke: #24324a; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="1200" height="620" rx="28" fill="url(#bg)"/>
+
+  <rect x="56" y="38" width="166" height="30" rx="15" fill="#1e293b" stroke="#334155"/>
+  <text x="139" y="58" text-anchor="middle" fill="#93c5fd" font-size="14" font-weight="600">issue-worktree</text>
+
+  <text x="56" y="112" fill="#f8fafc" font-size="32" font-weight="700">Same task, two ways</text>
+  <text x="56" y="142" fill="#94a3b8" font-size="16">What used to be a checklist of git, file moves and a build is now three commands.</text>
+
+  <!-- Left: without -->
+  <rect class="card" x="56" y="176" width="520" height="372" rx="16"/>
+  <text x="80" y="210" fill="#94a3b8" font-size="14" font-weight="600" letter-spacing="1">WITHOUT ISSUE-WORKTREE</text>
+  <g class="mono" font-size="13">
+    <text x="80" y="252" fill="#cbd5e1">git worktree add ..\042-export-report -b \</text>
+    <text x="80" y="272" fill="#cbd5e1">    issue/42-export-report dev</text>
+    <text x="80" y="304" fill="#cbd5e1">move the task file to Issues\In Progress</text>
+    <text x="80" y="324" fill="#cbd5e1">git add ... &amp;&amp; git commit</text>
+    <text x="80" y="356" fill="#cbd5e1">dotnet build (before Serena opens)</text>
+    <text x="80" y="388" fill="#cbd5e1">git merge dev (and fix it by hand)</text>
+    <text x="80" y="420" fill="#cbd5e1">serena-mcp-proxy stop &lt;tree&gt;</text>
+    <text x="80" y="452" fill="#cbd5e1">git worktree remove &lt;tree&gt;</text>
+    <text x="80" y="472" fill="#cbd5e1">git branch -d issue/42-export-report</text>
+  </g>
+  <text x="80" y="516" fill="#94a3b8" font-size="13">Easy to forget a step; hard to see what is left behind.</text>
+
+  <!-- Right: with -->
+  <rect class="card" x="624" y="176" width="520" height="372" rx="16"/>
+  <text x="648" y="210" fill="#a7f3d0" font-size="14" font-weight="600" letter-spacing="1">WITH ISSUE-WORKTREE</text>
+
+  <rect x="648" y="232" width="472" height="66" rx="12" fill="#0f2a24" stroke="#34d399"/>
+  <text class="mono" x="668" y="260" fill="#6ee7b7" font-size="15" font-weight="600">issue-worktree start 42</text>
+  <text x="668" y="282" fill="#cbd5e1" font-size="12">branch + worktree + task file to In Progress + build</text>
+
+  <rect x="648" y="314" width="472" height="66" rx="12" fill="#0f2a24" stroke="#34d399"/>
+  <text class="mono" x="668" y="342" fill="#6ee7b7" font-size="15" font-weight="600">issue-worktree sync 42</text>
+  <text x="668" y="364" fill="#cbd5e1" font-size="12">merge dev, not rebase; refuses dirty tree; rebuilds</text>
+
+  <rect x="648" y="396" width="472" height="66" rx="12" fill="#0f2a24" stroke="#34d399"/>
+  <text class="mono" x="668" y="424" fill="#6ee7b7" font-size="15" font-weight="600">issue-worktree accept 42 --done</text>
+  <text x="668" y="446" fill="#cbd5e1" font-size="12">merge --no-ff, stop Serena, remove tree, file to Done</text>
+
+  <text x="648" y="494" fill="#94a3b8" font-size="13">The same rules every time; mistakes become refusals, not surprises.</text>
+  <text x="648" y="520" fill="#94a3b8" font-size="13">And issue-worktree status shows what is still open.</text>
+</svg>

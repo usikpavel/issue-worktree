@@ -17,6 +17,10 @@ and tells you what is going on. There is no external service.
 
 > **Built for [Solo .NET Harness](https://github.com/usikpavel/solo-dotnet-harness) and uses [issues-mcp](https://github.com/usikpavel/issues-mcp) (`Issues.Core`) to find task files by number.**
 
+[![issue-worktree layout: one task, one worktree, one branch](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)
+
+*Click the image to open the full-size animation. It shows two tasks moving from `Backlog` to `Done`: `start` creates the worktree and the branch, `accept --done` merges the branch, removes the tree and moves the task file to `Done`.*
+
 ## What is issue-worktree?
 
 issue-worktree manages the worktree of a task: starts it, syncs it with the base branch, merges and
@@ -51,6 +55,10 @@ does not need to remember the order.
 - **A report you can script.** `issue-worktree status --json` lists every worktree: branch, ahead and
   behind, changes, `Temp/` size, the Serena instance and warnings (a tree holding the branch of
   another task, unmerged `issue/*` branches, trees behind the base).
+
+[![Same task, two ways: by hand and with issue-worktree](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/before-after.png)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/before-after.png)
+
+*Click the image to open the full-size picture. It compares one task done by hand with the three commands of the tool.*
 
 ## Examples
 
