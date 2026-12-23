@@ -56,8 +56,6 @@ issue-worktree собирает эти шаги в несколько коман
 
 [![Одна задача двумя способами: руками и через issue-worktree](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/before-after.svg)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/before-after.svg)
 
-*Нажмите на картинку, чтобы открыть её в полном размере. Слева — та же задача руками, справа — три команды инструмента.*
-
 ## Примеры
 
 ```bash

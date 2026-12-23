@@ -57,8 +57,6 @@ does not need to remember the order.
 
 [![Same task, two ways: by hand and with issue-worktree](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/before-after.svg)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/before-after.svg)
 
-*Click the image to open the full-size picture. It compares one task done by hand with the three commands of the tool.*
-
 ## Examples
 
 ```bash
