@@ -17,7 +17,10 @@ and tells you what is going on. There is no external service.
 
 > **Built for [Solo .NET Harness](https://github.com/usikpavel/solo-dotnet-harness) and uses [issues-mcp](https://github.com/usikpavel/issues-mcp) (`Issues.Core`) to find task files by number.**
 
-## Why it exists
+## What is issue-worktree?
+
+issue-worktree manages the worktree of a task: starts it, syncs it with the base branch, merges and
+closes it.
 
 With one branch and one folder, git is enough. Worktrees start to slip when tasks live in markdown
 files and an AI agent works in a separate folder:
@@ -32,7 +35,7 @@ files and an AI agent works in a separate folder:
 issue-worktree wraps these steps into a few commands with stable exit codes, so a person or an agent
 does not need to remember the order.
 
-## What becomes easier
+## Key Features
 
 - **Start a task in one step.** `issue-worktree start 42` creates the branch `issue/42-<slug>` from
   the base, adds the worktree in the shared root, moves the task file to `Issues/In Progress` with a
@@ -49,7 +52,7 @@ does not need to remember the order.
   behind, changes, `Temp/` size, the Serena instance and warnings (a tree holding the branch of
   another task, unmerged `issue/*` branches, trees behind the base).
 
-## A typical loop
+## Examples
 
 ```bash
 issue-worktree start 42 --slug issue-viewer   # branch, worktree, task file, build
@@ -59,7 +62,7 @@ issue-worktree sync 42                        # merge the base into the task bra
 issue-worktree accept 42 --done               # merge into the base, remove the tree, file to Done
 ```
 
-## When it is not a fit
+## When not to use it
 
 - **Your repository has no `Issues/` queues.** `start` and `accept --done` look for task files by
   number; without them `start` refuses with exit code 3.
@@ -84,7 +87,7 @@ issue-worktree accept 42 --done               # merge into the base, remove the 
 - Optional: `Tools/dotnet-build/run.cmd` in the tree (Solo .NET Harness). When it exists, .NET trees
   are built through it; otherwise the tool runs `dotnet build <solution from harness.json>`.
 
-## Install
+## Installation
 
 ### dnx (one-off)
 
