@@ -302,32 +302,34 @@
   <g transform="translate(0,-66)">
     <text x="56" y="112" fill="#f8fafc" font-size="32" font-weight="700">issue-worktree</text>
 
-    <!-- Repository -->
-    <rect class="card" x="56" y="166" width="400" height="440" rx="16"/>
-    <text x="80" y="198" fill="#94a3b8" font-size="13" letter-spacing="1.2" font-weight="600">GIT REPOSITORY</text>
-    <text class="mono" x="80" y="230" fill="#e2e8f0" font-size="15">my-app/</text>
-    <text class="mono" x="80" y="254" fill="#94a3b8" font-size="14">├─ .git/</text>
-    <text class="mono" x="80" y="278" fill="#cbd5e1" font-size="14">├─ Issues/</text>
-    <text class="mono" x="108" y="302" fill="#94a3b8" font-size="14">├─ Backlog/</text>
-
-    <g id="task42-outer">
-      <g id="task42-inner">
-        <circle cx="146" cy="320" r="4" fill="#fbbf24"/>
-        <text class="mono" x="156" y="325" fill="#fbbf24" font-size="13">042. Feat - export report.md</text>
+    <!-- Repository: shifted up so the gap under the heading matches the band -->
+    <g transform="translate(0,-12)">
+      <rect class="card" x="56" y="166" width="400" height="452" rx="16"/>
+      <text x="80" y="198" fill="#94a3b8" font-size="13" letter-spacing="1.2" font-weight="600">GIT REPOSITORY</text>
+      <text class="mono" x="80" y="230" fill="#e2e8f0" font-size="15">my-app/</text>
+      <text class="mono" x="80" y="254" fill="#94a3b8" font-size="14">├─ .git/</text>
+      <text class="mono" x="80" y="278" fill="#cbd5e1" font-size="14">├─ Issues/</text>
+      <text class="mono" x="108" y="302" fill="#94a3b8" font-size="14">├─ Backlog/</text>
+  
+      <g id="task42-outer">
+        <g id="task42-inner">
+          <circle cx="146" cy="320" r="4" fill="#fbbf24"/>
+          <text class="mono" x="156" y="325" fill="#fbbf24" font-size="13">042. Feat - export report.md</text>
+        </g>
       </g>
-    </g>
-    <g id="task43-outer">
-      <g id="task43-inner">
-        <circle cx="146" cy="344" r="4" fill="#c4b5fd"/>
-        <text class="mono" x="156" y="349" fill="#c4b5fd" font-size="13">043. Bug - fix login.md</text>
+      <g id="task43-outer">
+        <g id="task43-inner">
+          <circle cx="146" cy="344" r="4" fill="#c4b5fd"/>
+          <text class="mono" x="156" y="349" fill="#c4b5fd" font-size="13">043. Bug - fix login.md</text>
+        </g>
       </g>
+  
+      <text class="mono" x="108" y="373" fill="#94a3b8" font-size="14">├─ In Progress/</text>
+      <text class="mono" x="108" y="443" fill="#94a3b8" font-size="14">├─ Done/</text>
+      <text class="mono" x="80" y="516" fill="#94a3b8" font-size="14">└─ src/</text>
+      <text x="80" y="558" fill="#64748b" font-size="13">The task files are plain markdown:</text>
+      <text x="80" y="580" fill="#64748b" font-size="13">one file per task, named by number.</text>
     </g>
-
-    <text class="mono" x="108" y="373" fill="#94a3b8" font-size="14">├─ In Progress/</text>
-    <text class="mono" x="108" y="443" fill="#94a3b8" font-size="14">├─ Done/</text>
-    <text class="mono" x="80" y="516" fill="#94a3b8" font-size="14">└─ src/</text>
-    <text x="80" y="558" fill="#64748b" font-size="13">The task files are plain markdown:</text>
-    <text x="80" y="580" fill="#64748b" font-size="13">one file per task, named by number.</text>
 
     <!-- Main tree: secondary -->
     <rect class="muted-card" x="720" y="150" width="424" height="106" rx="16"/>
