@@ -1,4 +1,4 @@
-[![issue-worktree layout: one task, one worktree, one branch](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)
+[![issue-worktree layout: tasks, worktrees, git branches and one Serena MCP Proxy for every task tree](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)
 
 # issue-worktree
 

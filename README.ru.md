@@ -1,4 +1,4 @@
-[![Схема issue-worktree: одна задача, одно дерево, одна ветка](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)
+[![Схема issue-worktree: задачи, деревья, ветки git и один Serena MCP Proxy для всех деревьев задач](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)
 
 # issue-worktree
 
