@@ -1,3 +1,7 @@
+[![Схема issue-worktree: одна задача, одно дерево, одна ветка](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)
+
+*Нажмите на картинку, чтобы открыть анимацию в полном размере. На ней две задачи проходят путь от `Backlog` до `Done`: `start` создаёт дерево и ветку, `accept --done` вливает ветку, снимает дерево и переносит файл задачи в `Done`.*
+
 # issue-worktree
 
 **Рабочие деревья git для задач: начать, влить свежий, слить, принять, закрыть.**
@@ -16,10 +20,6 @@
 > **Статус: 0.1.0.** Команды и поля вывода могут меняться до 1.0.
 
 > **Сделан для [Solo .NET Harness](https://github.com/usikpavel/solo-dotnet-harness) и использует [issues-mcp](https://github.com/usikpavel/issues-mcp) (`Issues.Core`), чтобы находить файлы задач по номеру.**
-
-[![Схема issue-worktree: одна задача, одно дерево, одна ветка](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)
-
-*Нажмите на картинку, чтобы открыть анимацию в полном размере. На ней две задачи проходят путь от `Backlog` до `Done`: `start` создаёт дерево и ветку, `accept --done` вливает ветку, снимает дерево и переносит файл задачи в `Done`.*
 
 ## Что такое issue-worktree?
 

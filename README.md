@@ -1,3 +1,7 @@
+[![issue-worktree layout: one task, one worktree, one branch](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)
+
+*Click the image to open the full-size animation. It shows two tasks moving from `Backlog` to `Done`: `start` creates the worktree and the branch, `accept --done` merges the branch, removes the tree and moves the task file to `Done`.*
+
 # issue-worktree
 
 **Git worktrees for issue tasks: start, sync, merge, accept, close.**
@@ -16,10 +20,6 @@ and tells you what is going on. There is no external service.
 > **Status: 0.1.0.** Commands and output fields may change before 1.0.
 
 > **Built for [Solo .NET Harness](https://github.com/usikpavel/solo-dotnet-harness) and uses [issues-mcp](https://github.com/usikpavel/issues-mcp) (`Issues.Core`) to find task files by number.**
-
-[![issue-worktree layout: one task, one worktree, one branch](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)
-
-*Click the image to open the full-size animation. It shows two tasks moving from `Backlog` to `Done`: `start` creates the worktree and the branch, `accept --done` merges the branch, removes the tree and moves the task file to `Done`.*
 
 ## What is issue-worktree?
 
