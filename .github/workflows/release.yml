@@ -50,8 +50,8 @@ jobs:
       - name: Verify package layout
         shell: pwsh
         run: |
-          $tool = Get-ChildItem nupkg -Filter 'issue-worktree.*.nupkg' | Select-Object -First 1
-          if (-not $tool) { throw 'No issue-worktree nupkg found' }
+          $tool = Get-ChildItem nupkg -Filter 'IssueWorktree.*.nupkg' | Select-Object -First 1
+          if (-not $tool) { throw 'No IssueWorktree nupkg found' }
           if (Get-ChildItem nupkg -Filter '*.snupkg') { throw 'A symbols package is not published' }
           $entries = tar -tf $tool.FullName
           foreach ($required in 'tools/net10.0/any/issue-worktree.dll','tools/net10.0/any/appsettings.json','README.md','README.ru.md','LICENSE') {

@@ -2,7 +2,7 @@
 
 **Рабочие деревья git для задач: начать, влить свежий, слить, принять, закрыть.**
 
-[![nuget](https://img.shields.io/nuget/v/issue-worktree)](https://www.nuget.org/packages/issue-worktree)
+[![nuget](https://img.shields.io/nuget/v/IssueWorktree)](https://www.nuget.org/packages/IssueWorktree)
 ![OS](https://img.shields.io/badge/OS-Windows%20%7C%20Linux-blue)
 [![license](https://img.shields.io/badge/license-MIT-green)](https://github.com/usikpavel/issue-worktree/blob/v0.1.0/LICENSE)
 
@@ -86,13 +86,13 @@ issue-worktree accept 42 --done               # влить в базу, снят
 ### dnx (один запуск)
 
 ```bash
-dnx issue-worktree@0.1.0 --yes --version
+dnx IssueWorktree@0.1.0 --yes --version
 ```
 
 ### Глобальный инструмент
 
 ```bash
-dotnet tool install -g issue-worktree --version 0.1.0
+dotnet tool install -g IssueWorktree --version 0.1.0
 issue-worktree --version
 ```
 
@@ -100,7 +100,7 @@ issue-worktree --version
 
 ```bash
 dotnet new tool-manifest
-dotnet tool install issue-worktree --version 0.1.0
+dotnet tool install IssueWorktree --version 0.1.0
 dotnet tool restore
 dotnet tool run issue-worktree --version
 ```
@@ -327,8 +327,8 @@ serena=after build, use root="…\42-issue-viewer"
 ## Обновление и удаление
 
 ```bash
-dotnet tool update -g issue-worktree
-dotnet tool uninstall -g issue-worktree
+dotnet tool update -g IssueWorktree
+dotnet tool uninstall -g IssueWorktree
 ```
 
 ## Сборка из исходников

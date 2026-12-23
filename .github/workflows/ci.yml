@@ -32,8 +32,8 @@ jobs:
       - name: Verify package layout
         shell: pwsh
         run: |
-          $tool = Get-ChildItem nupkg -Filter 'issue-worktree.*.nupkg' | Select-Object -First 1
-          if (-not $tool) { throw 'No issue-worktree nupkg found' }
+          $tool = Get-ChildItem nupkg -Filter 'IssueWorktree.*.nupkg' | Select-Object -First 1
+          if (-not $tool) { throw 'No IssueWorktree nupkg found' }
           if (Get-ChildItem nupkg -Filter '*.snupkg') { throw 'A symbols package is not published' }
           $entries = tar -tf $tool.FullName
           foreach ($required in 'tools/net10.0/any/issue-worktree.dll','tools/net10.0/any/appsettings.json','README.md','README.ru.md','LICENSE') {
@@ -44,7 +44,7 @@ jobs:
         shell: pwsh
         run: |
           $version = (Select-String -Path src/IssueWorktree/IssueWorktree.csproj -Pattern '<Version>([^<]+)</Version>').Matches[0].Groups[1].Value
-          dotnet tool install --tool-path .tools issue-worktree --version $version --add-source nupkg
+          dotnet tool install --tool-path .tools IssueWorktree --version $version --add-source nupkg
           & .\.tools\issue-worktree.exe --version
 
       - name: Upload package artifact
@@ -78,7 +78,7 @@ jobs:
       - name: Verify package layout
         shell: bash
         run: |
-          tool=$(ls nupkg/issue-worktree.*.nupkg | head -n 1)
+          tool=$(ls nupkg/IssueWorktree.*.nupkg | head -n 1)
           test -n "$tool"
           if ls nupkg/*.snupkg >/dev/null 2>&1; then echo 'A symbols package is not published'; exit 1; fi
           entries=$(unzip -Z1 "$tool")
@@ -90,7 +90,7 @@ jobs:
         shell: bash
         run: |
           version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/IssueWorktree/IssueWorktree.csproj | head -n 1)
-          dotnet tool install --tool-path .tools issue-worktree --version "$version" --add-source nupkg
+          dotnet tool install --tool-path .tools IssueWorktree --version "$version" --add-source nupkg
           ./.tools/issue-worktree --version
 
       - name: Upload package artifact

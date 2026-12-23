@@ -11,7 +11,7 @@
 
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>issue-worktree</ToolCommandName>
-    <PackageId>issue-worktree</PackageId>
+    <PackageId>IssueWorktree</PackageId>
     <Version>0.1.0</Version>
     <Authors>usikpavel</Authors>
     <Description>Git worktrees for issue tasks: start, sync, merge, accept, close, status.</Description>

@@ -1,6 +1,6 @@
 # Third-party notices
 
-The `issue-worktree` package and the `issue-worktree` tool include the following third-party components.
+The `IssueWorktree` package and the `issue-worktree` tool include the following third-party components.
 Build-only and test-only packages (SourceLink, analyzers, TUnit, Microsoft.Testing.*) are not distributed
 in the package and are omitted. The MIT license of this project is in [LICENSE](LICENSE).
 

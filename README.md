@@ -2,7 +2,7 @@
 
 **Git worktrees for issue tasks: start, sync, merge, accept, close.**
 
-[![nuget](https://img.shields.io/nuget/v/issue-worktree)](https://www.nuget.org/packages/issue-worktree)
+[![nuget](https://img.shields.io/nuget/v/IssueWorktree)](https://www.nuget.org/packages/IssueWorktree)
 ![OS](https://img.shields.io/badge/OS-Windows%20%7C%20Linux-blue)
 [![license](https://img.shields.io/badge/license-MIT-green)](https://github.com/usikpavel/issue-worktree/blob/v0.1.0/LICENSE)
 
@@ -86,13 +86,13 @@ issue-worktree accept 42 --done               # merge into the base, remove the 
 ### dnx (one-off)
 
 ```bash
-dnx issue-worktree@0.1.0 --yes --version
+dnx IssueWorktree@0.1.0 --yes --version
 ```
 
 ### Global tool
 
 ```bash
-dotnet tool install -g issue-worktree --version 0.1.0
+dotnet tool install -g IssueWorktree --version 0.1.0
 issue-worktree --version
 ```
 
@@ -100,7 +100,7 @@ issue-worktree --version
 
 ```bash
 dotnet new tool-manifest
-dotnet tool install issue-worktree --version 0.1.0
+dotnet tool install IssueWorktree --version 0.1.0
 dotnet tool restore
 dotnet tool run issue-worktree --version
 ```
@@ -327,8 +327,8 @@ to do; 6 — the proxy is not available or failed.
 ## Update and uninstall
 
 ```bash
-dotnet tool update -g issue-worktree
-dotnet tool uninstall -g issue-worktree
+dotnet tool update -g IssueWorktree
+dotnet tool uninstall -g IssueWorktree
 ```
 
 ## Build from source
