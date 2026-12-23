@@ -73,9 +73,12 @@ issue-worktree accept 42 --done               # влить в базу, снят
 
 - .NET 10 SDK или runtime.
 - `git` в `PATH`.
-- Git-репозиторий с раскладкой `Issues/` (очереди `Backlog`, `In Progress`, `Review`, `Done`, …) и
-  базовой веткой, по умолчанию `dev`. Корень репозитория ищется по `.git`, либо задаётся `--repo`
-  или переменной окружения `WORKTREE_REPO`.
+- Git-репозиторий с раскладкой `Issues/`: очереди (`Backlog`, `In Progress`, `Review`, `Done`, …) и
+  файлы задач с номером в имени. Папки и имена файлов описаны в
+  [issues-mcp → Структура репозитория](https://github.com/usikpavel/issues-mcp/blob/main/README.ru.md#структура-репозитория);
+  `issue-worktree` читает их через библиотеку `Issues.Core` из того же репозитория. Базовая ветка —
+  `dev` по умолчанию. Корень репозитория ищется по `.git`, либо задаётся `--repo` или переменной
+  окружения `WORKTREE_REPO`.
 - Необязательно: `serena-mcp-proxy` в `PATH` для части про инстансы Serena в `status`, `close` и
   `prune`. Без него `status` печатает `serena: unavailable`, а `close` только предупреждает.
 - Необязательно: `Tools/dotnet-build/run.cmd` в дереве (Solo .NET Harness). Если файл есть,

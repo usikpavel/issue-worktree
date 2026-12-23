@@ -73,8 +73,11 @@ issue-worktree accept 42 --done               # merge into the base, remove the 
 
 - .NET 10 SDK or runtime.
 - `git` on `PATH`.
-- A git repository with the `Issues/` layout (queues `Backlog`, `In Progress`, `Review`, `Done`, …)
-  and a base branch, `dev` by default. The repository root is found by `.git`, or passed with
+- A git repository with the `Issues/` layout: queues (`Backlog`, `In Progress`, `Review`, `Done`, …)
+  and task files named by number. The folders and file names are described in
+  [issues-mcp → Repository layout](https://github.com/usikpavel/issues-mcp#repository-layout);
+  issue-worktree reads them through the `Issues.Core` library from the same repository.
+  A base branch, `dev` by default. The repository root is found by `.git`, or passed with
   `--repo` or the `WORKTREE_REPO` environment variable.
 - Optional: `serena-mcp-proxy` on `PATH` for the Serena instance part of `status`, `close` and
   `prune`. Without it `status` reports `serena: unavailable` and `close` only warns.
