@@ -309,7 +309,10 @@ serena=after build, use root="…\42-issue-viewer"
 `merge` + `close` одной командой. `--keep-worktree` останавливается после merge, `--discard-temp`
 передаётся в `close`, `--dry-run` выполняет проверки merge. `--done` вдобавок переносит файл
 задачи из `Issues/Review` в `Issues/Done` в основном дереве и коммитит его; в выводе появляется
-`done=Issues/Done/…`. С `--dry-run` и `--keep-worktree` несовместим (код 1).
+`done=Issues/Done/…`. Если файл временно занят (Windows: `Permission denied`), перенос повторяется
+около секунды; если после merge и снятия дерева перенос всё же не удался, команда выходит с кодом 1
+и печатает команду для ручного завершения: `issues move <NNN> --tree default --to Done`.
+С `--dry-run` и `--keep-worktree` несовместим (код 1).
 
 ### `clean-temp <NNN>`
 

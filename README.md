@@ -309,6 +309,9 @@ shows the plan. Serena not stopped — exit code 6; proxy not found — a warnin
 `merge` + `close` in one command. `--keep-worktree` stops after the merge, `--discard-temp` is
 passed to `close`, `--dry-run` runs the merge checks. `--done` also moves the task file from
 `Issues/Review` to `Issues/Done` in the main tree and commits it; the output gets `done=Issues/Done/…`.
+If the file is temporarily held open (Windows `Permission denied`), the move is retried for about a
+second; if it still fails after the merge and close, the command exits with code 1 and prints the
+manual `issues move <NNN> --tree default --to Done`.
 `--done` cannot be combined with `--dry-run` or `--keep-worktree` (exit code 1).
 
 ### `clean-temp <NNN>`

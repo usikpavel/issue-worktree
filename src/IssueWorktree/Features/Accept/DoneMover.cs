@@ -17,6 +17,15 @@ public static class DoneMover
     const string ReviewPrefix = "Issues/Review/";
     const string DonePrefix = "Issues/Done/";
 
+    /// <summary>
+    /// Move attempts while the task file is held open by another process: on Windows renaming a
+    /// locked file fails with `Permission denied`, and the handle is usually released in a moment.
+    /// </summary>
+    const int MoveAttempts = 10;
+
+    /// <summary>Pause between move attempts.</summary>
+    static readonly TimeSpan MoveRetryDelay = TimeSpan.FromMilliseconds(100);
+
     public static async Task<DoneMoveResult> MoveAsync(
         string repoRoot,
         GitClient git,
@@ -50,7 +59,7 @@ public static class DoneMover
             Directory.CreateDirectory(targetDirectory);
         }
 
-        await git.RunAsync(cancellationToken, "mv", "--", source, target);
+        await MoveWithRetryAsync(git, source, target, cancellationToken);
 
         var message = $"{id.Normalized}: task file -> Done (#{id.Number})";
         var messagePath = Path.Combine(Path.GetTempPath(), $"issue-worktree-done-{Guid.NewGuid():N}.txt");
@@ -73,4 +82,39 @@ public static class DoneMover
 
         return new DoneMoveResult(target, message);
     }
+
+    /// <summary>
+    /// Moves the file in git; a short lock (an editor, an indexer or another reader on Windows)
+    /// is retried instead of failing the already merged and closed task.
+    /// </summary>
+    static async Task MoveWithRetryAsync(
+        GitClient git,
+        string source,
+        string target,
+        CancellationToken cancellationToken)
+    {
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                await git.RunAsync(cancellationToken, "mv", "--", source, target);
+                return;
+            }
+            catch (GitException exception) when (IsFileBusy(exception.Message))
+            {
+                if (attempt >= MoveAttempts)
+                {
+                    throw new GitException(
+                        $"{MoveAttempts} attempts to move the task file to Done were not enough - {exception.Message}");
+                }
+
+                await Task.Delay(MoveRetryDelay, cancellationToken);
+            }
+        }
+    }
+
+    static bool IsFileBusy(string message) =>
+        message.Contains("Permission denied", StringComparison.OrdinalIgnoreCase)
+        || message.Contains("being used by another process", StringComparison.OrdinalIgnoreCase)
+        || message.Contains("Device or resource busy", StringComparison.OrdinalIgnoreCase);
 }

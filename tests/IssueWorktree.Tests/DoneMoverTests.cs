@@ -27,6 +27,81 @@ public sealed class DoneMoverTests
     }
 
     [Test]
+    public async Task Retries_When_Task_File_Is_Locked()
+    {
+        if (!OperatingSystem.IsWindows())
+        {
+            // Renaming an open file fails only on Windows: on Unix the file stays accessible by path.
+            return;
+        }
+
+        using var repo = new TempGitRepo();
+        const string relative = "Issues/Review/42. Feat - example.md";
+        repo.Write(relative, "# 42. Feat - example\n");
+        repo.Commit("review");
+        var path = Path.Combine(repo.Root, relative.Replace('/', Path.DirectorySeparatorChar));
+        var hold = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        var release = Task.Run(async () =>
+        {
+            await Task.Delay(250);
+            hold.Dispose();
+        });
+
+        try
+        {
+            var result = await DoneMover.MoveAsync(
+                repo.Root, new GitClient(repo.Root), IssueId.Parse("42"), CancellationToken.None);
+
+            await Assert.That(result.Path).IsEqualTo("Issues/Done/42. Feat - example.md");
+            await Assert.That(File.Exists(Path.Combine(repo.Root, "Issues", "Done", "42. Feat - example.md"))).IsTrue();
+        }
+        finally
+        {
+            await release;
+        }
+    }
+
+    [Test]
+    public async Task Reports_Locked_File_After_Attempts()
+    {
+        if (!OperatingSystem.IsWindows())
+        {
+            return;
+        }
+
+        using var repo = new TempGitRepo();
+        const string relative = "Issues/Review/42. Feat - example.md";
+        repo.Write(relative, "# 42. Feat - example\n");
+        repo.Commit("review");
+        var path = Path.Combine(repo.Root, relative.Replace('/', Path.DirectorySeparatorChar));
+        using var hold = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+
+        GitException? error = null;
+        try
+        {
+            await DoneMover.MoveAsync(
+                repo.Root, new GitClient(repo.Root), IssueId.Parse("42"), CancellationToken.None);
+        }
+        catch (GitException exception)
+        {
+            error = exception;
+        }
+
+        await Assert.That(error).IsNotNull();
+        await Assert.That(error!.Message).Contains("Permission denied");
+        await Assert.That(error.Message).Contains("attempts");
+    }
+
+    [Test]
+    public async Task Failure_Message_Names_Manual_Move_Command()
+    {
+        var message = AcceptCommand.DoneMoveFailure("42", new GitException("mv failed"));
+
+        await Assert.That(message).Contains("issues move 42 --tree default --to Done");
+        await Assert.That(message).Contains("mv failed");
+    }
+
+    [Test]
     public async Task Keeps_Subtask_Folder()
     {
         using var repo = new TempGitRepo();

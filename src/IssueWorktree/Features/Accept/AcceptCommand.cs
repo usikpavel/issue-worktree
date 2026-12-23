@@ -15,6 +15,15 @@ public sealed record AcceptResult(MergeResult Merge, CloseResult? Close, DoneMov
 /// </summary>
 public static class AcceptCommand
 {
+    /// <summary>
+    /// The task is already merged and the tree is removed: a failed file move is not rolled back,
+    /// so the message names the exact command that finishes the job.
+    /// </summary>
+    internal static string DoneMoveFailure(string number, Exception exception) =>
+        $"issue-worktree: the task is merged and the tree is removed, but the file did not move to Done: {exception.Message}"
+        + Environment.NewLine
+        + $"issue-worktree: move it manually: issues move {number} --tree default --to Done";
+
     public static async Task<int> ExecuteAsync(
         string repoRoot,
         string baseBranch,
@@ -76,7 +85,7 @@ public static class AcceptCommand
             }
             catch (Exception ex) when (ex is InvalidOperationException or IOException or ArgumentException or GitException)
             {
-                Console.Error.WriteLine($"issue-worktree: the task is merged and the tree is removed, but the file did not move to Done: {ex.Message}");
+                Console.Error.WriteLine(DoneMoveFailure(number, ex));
                 return 1;
             }
         }

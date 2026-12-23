@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `accept --done` retries the task file move for about a second when the file is temporarily locked
+  (Windows `Permission denied`); if the move still fails after merge and close, the error exits with
+  code 1 and prints the exact `issues move <NNN> --tree default --to Done` command.
+
 ## 0.1.0 - 2026-12-21
 
 - First public release: the `issue-worktree` CLI for task worktrees (`status`, `path`, `prune`,
