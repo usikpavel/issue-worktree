@@ -299,7 +299,7 @@
   <rect width="1440" height="800" rx="28" fill="url(#bg)"/>
 
   <!-- Upper scene: shifted up to keep the heading padding tight -->
-  <g transform="translate(0,-50)">
+  <g transform="translate(0,-66)">
     <text x="56" y="112" fill="#f8fafc" font-size="32" font-weight="700">issue-worktree</text>
 
     <!-- Repository -->
@@ -448,7 +448,7 @@
 
   <!-- Serena MCP Proxy band: one proxy serves every task tree; one Serena instance per source tree. -->
   <g id="band">
-    <rect class="card" x="56" y="590" width="1328" height="190" rx="16"/>
+    <rect class="card" x="56" y="590" width="1352" height="190" rx="16"/>
     <text x="80" y="636" fill="#f8fafc" font-size="32" font-weight="700">Serena MCP Proxy</text>
 
     <!-- Client (agent) -->
