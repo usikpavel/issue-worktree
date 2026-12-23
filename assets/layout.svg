@@ -518,6 +518,7 @@
       <circle cx="650" cy="700" r="5" fill="#34d399"/>
       <text class="mono" x="666" y="705" fill="#cbd5e1" font-size="13">my-app/</text>
       <text x="842" y="704" text-anchor="end" fill="#64748b" font-size="10">main tree</text>
+      <use href="#pixel-keyboard" x="717" y="648"/>
     </g>
 
     <!-- Instance for 042: same amber as task 42, its worktree card and its git branch -->
