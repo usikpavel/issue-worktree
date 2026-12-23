@@ -6,17 +6,17 @@
 
 [![nuget](https://img.shields.io/nuget/v/IssueWorktree)](https://www.nuget.org/packages/IssueWorktree)
 ![OS](https://img.shields.io/badge/OS-Windows%20%7C%20Linux-blue)
-[![license](https://img.shields.io/badge/license-MIT-green)](https://github.com/usikpavel/issue-worktree/blob/v0.1.0/LICENSE)
+[![license](https://img.shields.io/badge/license-MIT-green)](https://github.com/usikpavel/issue-worktree/blob/v0.1.1/LICENSE)
 [![issues-mcp](https://img.shields.io/badge/issues--mcp-0.1.3-blueviolet)](https://github.com/usikpavel/issues-mcp)
 
-[English](https://github.com/usikpavel/issue-worktree/blob/v0.1.0/README.md) | **Русский**
+[English](https://github.com/usikpavel/issue-worktree/blob/v0.1.1/README.md) | **Русский**
 
 .NET-инструмент для одного разработчика, который работает с рабочими деревьями git и файлами задач
 в `Issues/`. Он держит рабочее место задачи в порядке: одна задача — одно дерево и одна ветка.
 Создаёт дерево, переносит файл задачи, собирает дерево, вливает базу, вливает задачу обратно,
 снимает дерево и рассказывает, что происходит. Внешнего сервиса нет.
 
-> **Статус: 0.1.0.** Команды и поля вывода могут меняться до 1.0.
+> **Статус: 0.1.1.** Команды и поля вывода могут меняться до 1.0.
 
 > **Используется в [Solo .NET Harness](https://github.com/usikpavel/solo-dotnet-harness). Использует [issues-mcp](https://github.com/usikpavel/issues-mcp) (`Issues.Core`), чтобы находить файлы задач по номеру.**
 
@@ -96,13 +96,13 @@ issue-worktree accept 42 --done               # влить в базу, снят
 ### dnx (один запуск)
 
 ```bash
-dnx IssueWorktree@0.1.0 --yes -- --version
+dnx IssueWorktree@0.1.1 --yes -- --version
 ```
 
 ### Глобальный инструмент
 
 ```bash
-dotnet tool install -g IssueWorktree --version 0.1.0
+dotnet tool install -g IssueWorktree --version 0.1.1
 issue-worktree --version
 ```
 
@@ -110,7 +110,7 @@ issue-worktree --version
 
 ```bash
 dotnet new tool-manifest
-dotnet tool install IssueWorktree --version 0.1.0
+dotnet tool install IssueWorktree --version 0.1.1
 dotnet tool restore
 dotnet tool run issue-worktree --version
 ```
@@ -356,4 +356,4 @@ dotnet pack src/IssueWorktree/IssueWorktree.csproj -c Release -o nupkg
 
 ## Лицензия
 
-MIT. См. [LICENSE](https://github.com/usikpavel/issue-worktree/blob/v0.1.0/LICENSE).
+MIT. См. [LICENSE](https://github.com/usikpavel/issue-worktree/blob/v0.1.1/LICENSE).

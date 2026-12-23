@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 - 2026-12-23
 
 - `accept --done` retries the task file move for about a second when the file is temporarily locked
   (Windows `Permission denied`); if the move still fails after merge and close, the error exits with

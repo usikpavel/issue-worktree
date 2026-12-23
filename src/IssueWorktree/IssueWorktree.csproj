@@ -12,7 +12,7 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>issue-worktree</ToolCommandName>
     <PackageId>IssueWorktree</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>usikpavel</Authors>
     <Description>Git worktrees for issue tasks: start, sync, merge, accept, close, status.</Description>
     <PackageTags>worktree;git-worktree;dotnet-tool;ai-agents;issue-tracker;issues</PackageTags>
