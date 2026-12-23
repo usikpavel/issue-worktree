@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2 - 2026-12-23
 
 - Base branch is configurable with `baseBranch` in `.solodotnetharness/harness.json`
   (`--base` wins, then `harness.json`, then appsettings, then `dev`).

@@ -6,17 +6,17 @@
 
 [![nuget](https://img.shields.io/nuget/v/IssueWorktree)](https://www.nuget.org/packages/IssueWorktree)
 ![OS](https://img.shields.io/badge/OS-Windows%20%7C%20Linux-blue)
-[![license](https://img.shields.io/badge/license-MIT-green)](https://github.com/usikpavel/issue-worktree/blob/v0.1.1/LICENSE)
-[![issues-mcp](https://img.shields.io/badge/issues--mcp-0.1.3-blueviolet)](https://github.com/usikpavel/issues-mcp)
+[![license](https://img.shields.io/badge/license-MIT-green)](https://github.com/usikpavel/issue-worktree/blob/v0.1.2/LICENSE)
+[![issues-mcp](https://img.shields.io/badge/issues--mcp-0.1.4-blueviolet)](https://github.com/usikpavel/issues-mcp)
 
-**English** | [Русский](https://github.com/usikpavel/issue-worktree/blob/v0.1.1/README.ru.md)
+**English** | [Русский](https://github.com/usikpavel/issue-worktree/blob/v0.1.2/README.ru.md)
 
 A .NET tool for a solo developer working with git worktrees and markdown task files in `Issues/`.
 It keeps the task workspace in order: one task, one worktree, one branch. It creates the worktree,
 moves the task file, builds the tree, merges the base in, merges the task back, removes the tree
 and tells you what is going on. There is no external service.
 
-> **Status: 0.1.1.** Commands and output fields may change before 1.0.
+> **Status: 0.1.2.** Commands and output fields may change before 1.0.
 
 > **Used by [Solo .NET Harness](https://github.com/usikpavel/solo-dotnet-harness). Uses [issues-mcp](https://github.com/usikpavel/issues-mcp) (`Issues.Core`) to find task files by number.**
 
@@ -98,13 +98,13 @@ issue-worktree accept 42 --done               # merge into the base, remove the 
 ### dnx (one-off)
 
 ```bash
-dnx IssueWorktree@0.1.1 --yes -- --version
+dnx IssueWorktree@0.1.2 --yes -- --version
 ```
 
 ### Global tool
 
 ```bash
-dotnet tool install -g IssueWorktree --version 0.1.1
+dotnet tool install -g IssueWorktree --version 0.1.2
 issue-worktree --version
 ```
 
@@ -112,7 +112,7 @@ issue-worktree --version
 
 ```bash
 dotnet new tool-manifest
-dotnet tool install IssueWorktree --version 0.1.1
+dotnet tool install IssueWorktree --version 0.1.2
 dotnet tool restore
 dotnet tool run issue-worktree --version
 ```
@@ -362,4 +362,4 @@ If your machine defines the `PLATFORM` environment variable, clear it before bui
 
 ## License
 
-MIT. See [LICENSE](https://github.com/usikpavel/issue-worktree/blob/v0.1.1/LICENSE).
+MIT. See [LICENSE](https://github.com/usikpavel/issue-worktree/blob/v0.1.2/LICENSE).
