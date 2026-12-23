@@ -295,6 +295,45 @@
         #start-text-43, #accept-text-43 { opacity: 1; }
       }
     </style>
+    <g id="pixel-keyboard">
+      <rect width="52" height="22" fill="#e3c88e" stroke="#6b4a24" stroke-width="1.5"/>
+      <g fill="#8a6235">
+        <rect x="4" y="3" width="4" height="3"/>
+        <rect x="9" y="3" width="4" height="3"/>
+        <rect x="14" y="3" width="4" height="3"/>
+        <rect x="19" y="3" width="4" height="3"/>
+        <rect x="24" y="3" width="4" height="3"/>
+        <rect x="29" y="3" width="4" height="3"/>
+        <rect x="34" y="3" width="4" height="3"/>
+        <rect x="39" y="3" width="4" height="3"/>
+        <rect x="44" y="3" width="4" height="3"/>
+        <rect x="4" y="7.5" width="4" height="3"/>
+        <rect x="9" y="7.5" width="4" height="3"/>
+        <rect x="14" y="7.5" width="4" height="3"/>
+        <rect x="19" y="7.5" width="4" height="3"/>
+        <rect x="24" y="7.5" width="4" height="3"/>
+        <rect x="29" y="7.5" width="4" height="3"/>
+        <rect x="34" y="7.5" width="4" height="3"/>
+        <rect x="39" y="7.5" width="4" height="3"/>
+        <rect x="44" y="7.5" width="4" height="3"/>
+        <rect x="4" y="12" width="4" height="3"/>
+        <rect x="9" y="12" width="4" height="3"/>
+        <rect x="14" y="12" width="4" height="3"/>
+        <rect x="19" y="12" width="4" height="3"/>
+        <rect x="24" y="12" width="4" height="3"/>
+        <rect x="29" y="12" width="4" height="3"/>
+        <rect x="34" y="12" width="4" height="3"/>
+        <rect x="39" y="12" width="4" height="3"/>
+        <rect x="44" y="12" width="4" height="3"/>
+        <rect x="4" y="16.5" width="4" height="3"/>
+        <rect x="9" y="16.5" width="4" height="3"/>
+        <rect x="14" y="16.5" width="4" height="3"/>
+        <rect x="34" y="16.5" width="4" height="3"/>
+        <rect x="39" y="16.5" width="4" height="3"/>
+        <rect x="44" y="16.5" width="4" height="3"/>
+        <rect x="19" y="16.5" width="14" height="3"/>
+      </g>
+    </g>
   </defs>
   <rect width="1440" height="800" rx="28" fill="url(#bg)"/>
 
@@ -507,6 +546,7 @@
           <circle cx="898" cy="700" r="5" fill="#34d399"/>
         </g>
         <text class="mono" x="914" y="705" fill="#fbbf24" font-size="13" font-weight="600">042-export-report/</text>
+        <use href="#pixel-keyboard" x="965" y="648"/>
       </g>
     </g>
 
@@ -536,6 +576,7 @@
           <circle cx="1146" cy="700" r="5" fill="#34d399"/>
         </g>
         <text class="mono" x="1162" y="705" fill="#c4b5fd" font-size="13" font-weight="600">043-fix-login/</text>
+        <use href="#pixel-keyboard" x="1213" y="648"/>
       </g>
     </g>
 
