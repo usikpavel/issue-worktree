@@ -85,8 +85,9 @@ issue-worktree accept 42 --done               # merge into the base, remove the 
   and task files named by number. The folders and file names are described in
   [issues-mcp → Repository layout](https://github.com/usikpavel/issues-mcp#repository-layout);
   issue-worktree reads them through the `Issues.Core` library from the same repository.
-  A base branch, `dev` by default. The repository root is found by `.git`, or passed with
-  `--repo` or the `WORKTREE_REPO` environment variable.
+  A base branch: `--base`, otherwise `baseBranch` from `.solodotnetharness/harness.json`, otherwise
+  `BaseBranch` from appsettings (`dev` by default). The repository root is found by `.git`, or passed
+  with `--repo` or the `WORKTREE_REPO` environment variable.
 - Optional: `serena-mcp-proxy` on `PATH` for the Serena instance part of `status`, `close` and
   `prune`. Without it `status` reports `serena: unavailable` and `close` only warns.
 - Optional: `Tools/dotnet-build/run.cmd` in the tree (Solo .NET Harness). When it exists, .NET trees
@@ -148,6 +149,9 @@ Machine-specific settings live outside the versioned package store:
 The local file overrides only non-empty fields. The order is `--worktrees-root` →
 `appsettings.Local.json` → `appsettings.json` → the default `.<repository> worktrees` next to the
 repository. `ISSUE_WORKTREE_LOCAL_DIR` overrides the directory of the local file.
+
+For the base branch the order is `--base` → `baseBranch` in `.solodotnetharness/harness.json` →
+`BaseBranch` in appsettings → `dev`.
 
 ### Languages and `worktree.projects`
 
@@ -216,7 +220,8 @@ A warning is printed as a `warning=...` line and appears in `--json` in `warning
 | `close <NNN> [--force] [--discard-temp] [--keep-branch] [--dry-run]` | the task is closed |
 | `clean-temp <NNN> [--older-than <days>] [--dry-run]` | old files in the `Temp` of a tree |
 
-Common options: `--repo <path>`, `--base <branch>` (`-b`, default `dev`), `--worktrees-root <path>`,
+Common options: `--repo <path>`, `--base <branch>` (`-b`, default: `baseBranch` from `harness.json`,
+then appsettings, then `dev`), `--worktrees-root <path>`,
 `--json`, `--log <file>`, `--log-level <level>`.
 
 ### One task, one tree, one branch

@@ -5,6 +5,7 @@ using IssueWorktree.Common;
 using IssueWorktree.Common.Logging;
 using IssueWorktree.Common.Text;
 using IssueWorktree.Features.Accept;
+using IssueWorktree.Features.Build;
 using IssueWorktree.Features.Close;
 using IssueWorktree.Features.CleanTemp;
 using IssueWorktree.Features.Merge;
@@ -63,7 +64,7 @@ static Command BuildStatusCommand(WorktreeSettings settings)
         Arity = ArgumentArity.ZeroOrOne,
     };
     var repo = RepoOption();
-    var baseBranch = BaseOption(settings);
+    var baseBranch = BaseOption();
     var worktreesRoot = WorktreesRootOption();
     var json = JsonOption();
     var log = LogOption();
@@ -79,9 +80,10 @@ static Command BuildStatusCommand(WorktreeSettings settings)
     command.SetAction(async (parse, cancellationToken) =>
     {
         using var loggerFactory = CreateLoggerFactory(parse.GetValue(log), parse.GetValue(logLevel));
+        var repoRoot = ResolveRepo(parse.GetValue(repo));
         return await StatusCommand.ExecuteAsync(
-            ResolveRepo(parse.GetValue(repo)),
-            parse.GetValue(baseBranch) ?? settings.BaseBranch,
+            repoRoot,
+            HarnessConfig.ResolveBaseBranch(repoRoot, parse.GetValue(baseBranch), settings.BaseBranch),
             parse.GetValue(worktreesRoot) ?? settings.WorktreesRoot,
             parse.GetValue(number),
             parse.GetValue(json),
@@ -116,15 +118,19 @@ static Command BuildCleanTempCommand(WorktreeSettings settings)
     command.Options.Add(log);
     command.Options.Add(logLevel);
 
-    command.SetAction((parse, cancellationToken) => CleanTempCommand.ExecuteAsync(
-        ResolveRepo(parse.GetValue(repo)),
-        parse.GetValue(worktreesRoot) ?? settings.WorktreesRoot,
-        settings.BaseBranch,
-        parse.GetValue(number) ?? "",
-        parse.GetValue(olderThan),
-        parse.GetValue(dryRun),
-        parse.GetValue(json),
-        cancellationToken));
+    command.SetAction((parse, cancellationToken) =>
+    {
+        var repoRoot = ResolveRepo(parse.GetValue(repo));
+        return CleanTempCommand.ExecuteAsync(
+            repoRoot,
+            parse.GetValue(worktreesRoot) ?? settings.WorktreesRoot,
+            HarnessConfig.ResolveBaseBranch(repoRoot, null, settings.BaseBranch),
+            parse.GetValue(number) ?? "",
+            parse.GetValue(olderThan),
+            parse.GetValue(dryRun),
+            parse.GetValue(json),
+            cancellationToken);
+    });
 
     return command;
 }
@@ -134,7 +140,7 @@ static Command BuildPruneCommand(WorktreeSettings settings)
     var command = new Command("prune", "Remove entries of manually removed worktrees and instances of dead roots.");
     var dryRun = new Option<bool>("--dry-run") { Description = "Only show what would be removed." };
     var repo = RepoOption();
-    var baseBranch = BaseOption(settings);
+    var baseBranch = BaseOption();
     var worktreesRoot = WorktreesRootOption();
     var json = JsonOption();
     var log = LogOption();
@@ -150,9 +156,10 @@ static Command BuildPruneCommand(WorktreeSettings settings)
     command.SetAction(async (parse, cancellationToken) =>
     {
         using var loggerFactory = CreateLoggerFactory(parse.GetValue(log), parse.GetValue(logLevel));
+        var repoRoot = ResolveRepo(parse.GetValue(repo));
         return await PruneCommand.ExecuteAsync(
-            ResolveRepo(parse.GetValue(repo)),
-            parse.GetValue(baseBranch) ?? settings.BaseBranch,
+            repoRoot,
+            HarnessConfig.ResolveBaseBranch(repoRoot, parse.GetValue(baseBranch), settings.BaseBranch),
             parse.GetValue(worktreesRoot) ?? settings.WorktreesRoot,
             parse.GetValue(dryRun),
             parse.GetValue(json),
@@ -171,7 +178,7 @@ static Command BuildStartCommand(WorktreeSettings settings)
     var branch = new Option<string?>("--branch") { Description = "Branch name (default - issue/<NNN>-<slug>)." };
     var noBuild = new Option<bool>("--no-build") { Description = "Do not build the tree." };
     var repo = RepoOption();
-    var baseBranch = BaseOption(settings);
+    var baseBranch = BaseOption();
     var worktreesRoot = WorktreesRootOption();
     var json = JsonOption();
     var log = LogOption();
@@ -190,9 +197,10 @@ static Command BuildStartCommand(WorktreeSettings settings)
     command.SetAction(async (parse, cancellationToken) =>
     {
         using var loggerFactory = CreateLoggerFactory(parse.GetValue(log), parse.GetValue(logLevel));
+        var repoRoot = ResolveRepo(parse.GetValue(repo));
         return await StartCommand.ExecuteAsync(
-            ResolveRepo(parse.GetValue(repo)),
-            parse.GetValue(baseBranch) ?? settings.BaseBranch,
+            repoRoot,
+            HarnessConfig.ResolveBaseBranch(repoRoot, parse.GetValue(baseBranch), settings.BaseBranch),
             parse.GetValue(number) ?? "",
             parse.GetValue(slug),
             parse.GetValue(branch),
@@ -218,7 +226,7 @@ static Command BuildSyncCommand(WorktreeSettings settings)
     var abort = new Option<bool>("--abort") { Description = "Abort an unfinished merge." };
     var noBuild = new Option<bool>("--no-build") { Description = "Do not build the tree." };
     var repo = RepoOption();
-    var baseBranch = BaseOption(settings);
+    var baseBranch = BaseOption();
     var json = JsonOption();
     var log = LogOption();
     var logLevel = LogLevelOption();
@@ -235,9 +243,10 @@ static Command BuildSyncCommand(WorktreeSettings settings)
     command.SetAction(async (parse, cancellationToken) =>
     {
         using var loggerFactory = CreateLoggerFactory(parse.GetValue(log), parse.GetValue(logLevel));
+        var repoRoot = ResolveRepo(parse.GetValue(repo));
         return await SyncCommand.ExecuteAsync(
-            ResolveRepo(parse.GetValue(repo)),
-            parse.GetValue(baseBranch) ?? settings.BaseBranch,
+            repoRoot,
+            HarnessConfig.ResolveBaseBranch(repoRoot, parse.GetValue(baseBranch), settings.BaseBranch),
             parse.GetValue(number),
             parse.GetValue(path),
             parse.GetValue(abort),
@@ -260,7 +269,7 @@ static Command BuildMergeCommand(WorktreeSettings settings)
     };
     var dryRun = new Option<bool>("--dry-run") { Description = "Only check what would be merged." };
     var repo = RepoOption();
-    var baseBranch = BaseOption(settings);
+    var baseBranch = BaseOption();
     var json = JsonOption();
     var log = LogOption();
     var logLevel = LogLevelOption();
@@ -276,9 +285,10 @@ static Command BuildMergeCommand(WorktreeSettings settings)
     command.SetAction(async (parse, cancellationToken) =>
     {
         using var loggerFactory = CreateLoggerFactory(parse.GetValue(log), parse.GetValue(logLevel));
+        var repoRoot = ResolveRepo(parse.GetValue(repo));
         return await MergeCommand.ExecuteAsync(
-            ResolveRepo(parse.GetValue(repo)),
-            parse.GetValue(baseBranch) ?? settings.BaseBranch,
+            repoRoot,
+            HarnessConfig.ResolveBaseBranch(repoRoot, parse.GetValue(baseBranch), settings.BaseBranch),
             parse.GetValue(number) ?? "",
             parse.GetValue(allowBehind),
             parse.GetValue(dryRun),
@@ -305,7 +315,7 @@ static Command BuildCloseCommand(WorktreeSettings settings)
     var keepBranch = new Option<bool>("--keep-branch") { Description = "Keep the branch." };
     var dryRun = new Option<bool>("--dry-run") { Description = "Only show the plan." };
     var repo = RepoOption();
-    var baseBranch = BaseOption(settings);
+    var baseBranch = BaseOption();
     var json = JsonOption();
     var log = LogOption();
     var logLevel = LogLevelOption();
@@ -323,9 +333,10 @@ static Command BuildCloseCommand(WorktreeSettings settings)
     command.SetAction(async (parse, cancellationToken) =>
     {
         using var loggerFactory = CreateLoggerFactory(parse.GetValue(log), parse.GetValue(logLevel));
+        var repoRoot = ResolveRepo(parse.GetValue(repo));
         return await CloseCommand.ExecuteAsync(
-            ResolveRepo(parse.GetValue(repo)),
-            parse.GetValue(baseBranch) ?? settings.BaseBranch,
+            repoRoot,
+            HarnessConfig.ResolveBaseBranch(repoRoot, parse.GetValue(baseBranch), settings.BaseBranch),
             parse.GetValue(number) ?? "",
             parse.GetValue(force),
             parse.GetValue(discardTemp),
@@ -348,7 +359,7 @@ static Command BuildAcceptCommand(WorktreeSettings settings)
     var dryRun = new Option<bool>("--dry-run") { Description = "Only check what would be merged." };
     var done = new Option<bool>("--done") { Description = "Move the task file from Review to Issues/Done." };
     var repo = RepoOption();
-    var baseBranch = BaseOption(settings);
+    var baseBranch = BaseOption();
     var json = JsonOption();
     var log = LogOption();
     var logLevel = LogLevelOption();
@@ -366,9 +377,10 @@ static Command BuildAcceptCommand(WorktreeSettings settings)
     command.SetAction(async (parse, cancellationToken) =>
     {
         using var loggerFactory = CreateLoggerFactory(parse.GetValue(log), parse.GetValue(logLevel));
+        var repoRoot = ResolveRepo(parse.GetValue(repo));
         return await AcceptCommand.ExecuteAsync(
-            ResolveRepo(parse.GetValue(repo)),
-            parse.GetValue(baseBranch) ?? settings.BaseBranch,
+            repoRoot,
+            HarnessConfig.ResolveBaseBranch(repoRoot, parse.GetValue(baseBranch), settings.BaseBranch),
             parse.GetValue(number) ?? "",
             parse.GetValue(keepWorktree),
             parse.GetValue(discardTemp),
@@ -387,7 +399,7 @@ static Command BuildPathCommand(WorktreeSettings settings)
     var command = new Command("path", "Path of a task worktree and the root value for Serena calls.");
     var number = new Argument<string>("number") { Description = "Task number: 42 or 42.2." };
     var repo = RepoOption();
-    var baseBranch = BaseOption(settings);
+    var baseBranch = BaseOption();
     var worktreesRoot = WorktreesRootOption();
     var json = JsonOption();
     var log = LogOption();
@@ -403,9 +415,10 @@ static Command BuildPathCommand(WorktreeSettings settings)
     command.SetAction(async (parse, cancellationToken) =>
     {
         using var loggerFactory = CreateLoggerFactory(parse.GetValue(log), parse.GetValue(logLevel));
+        var repoRoot = ResolveRepo(parse.GetValue(repo));
         return await IssueWorktree.Features.Locate.PathCommand.ExecuteAsync(
-            ResolveRepo(parse.GetValue(repo)),
-            parse.GetValue(baseBranch) ?? settings.BaseBranch,
+            repoRoot,
+            HarnessConfig.ResolveBaseBranch(repoRoot, parse.GetValue(baseBranch), settings.BaseBranch),
             parse.GetValue(worktreesRoot) ?? settings.WorktreesRoot,
             parse.GetValue(number) ?? "",
             parse.GetValue(json),
@@ -454,10 +467,9 @@ static Option<string?> RepoOption() => new("--repo")
     Description = "Repository root (default: WORKTREE_REPO, the current directory upward to .git, then the exe directory).",
 };
 
-static Option<string> BaseOption(WorktreeSettings settings) => new("--base", "-b")
+static Option<string?> BaseOption() => new("--base", "-b")
 {
-    Description = "Base branch: merged and behind are counted against it.",
-    DefaultValueFactory = _ => settings.BaseBranch,
+    Description = "Base branch: merged and behind are counted against it (default: baseBranch from harness.json, then appsettings, then dev).",
 };
 
 static Option<string?> WorktreesRootOption() => new("--worktrees-root")

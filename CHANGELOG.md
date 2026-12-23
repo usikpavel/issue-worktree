@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Base branch is configurable with `baseBranch` in `.solodotnetharness/harness.json`
+  (`--base` wins, then `harness.json`, then appsettings, then `dev`).
+
 ## 0.1.1 - 2026-12-23
 
 - `accept --done` retries the task file move for about a second when the file is temporarily locked

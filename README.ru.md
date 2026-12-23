@@ -84,7 +84,8 @@ issue-worktree accept 42 --done               # влить в базу, снят
   файлы задач с номером в имени. Папки и имена файлов описаны в
   [issues-mcp → Структура репозитория](https://github.com/usikpavel/issues-mcp/blob/main/README.ru.md#структура-репозитория);
   `issue-worktree` читает их через библиотеку `Issues.Core` из того же репозитория. Базовая ветка —
-  `dev` по умолчанию. Корень репозитория ищется по `.git`, либо задаётся `--repo` или переменной
+  `--base`, иначе `baseBranch` из `.solodotnetharness/harness.json`, иначе `BaseBranch` из appsettings
+  (`dev` по умолчанию). Корень репозитория ищется по `.git`, либо задаётся `--repo` или переменной
   окружения `WORKTREE_REPO`.
 - Необязательно: `serena-mcp-proxy` в `PATH` для части про инстансы Serena в `status`, `close` и
   `prune`. Без него `status` печатает `serena: unavailable`, а `close` только предупреждает.
@@ -147,6 +148,9 @@ dotnet tool run issue-worktree --version
 Локальный файл переопределяет только непустые поля. Порядок: `--worktrees-root` →
 `appsettings.Local.json` → `appsettings.json` → значение по умолчанию `.<репозиторий> worktrees`
 рядом с репозиторием. `ISSUE_WORKTREE_LOCAL_DIR` переопределяет каталог локального файла.
+
+Для базовой ветки порядок: `--base` → `baseBranch` в `.solodotnetharness/harness.json` →
+`BaseBranch` в appsettings → `dev`.
 
 ### Языки и `worktree.projects`
 
@@ -216,8 +220,8 @@ dotnet tool run issue-worktree --version
 | `close <NNN> [--force] [--discard-temp] [--keep-branch] [--dry-run]` | задача закрыта |
 | `clean-temp <NNN> [--older-than <дни>] [--dry-run]` | старые файлы в `Temp` дерева |
 
-Общие ключи: `--repo <путь>`, `--base <ветка>` (`-b`, по умолчанию `dev`), `--worktrees-root <путь>`,
-`--json`, `--log <файл>`, `--log-level <уровень>`.
+Общие ключи: `--repo <путь>`, `--base <ветка>` (`-b`, по умолчанию — `baseBranch` из `harness.json`,
+затем appsettings, затем `dev`), `--worktrees-root <путь>`, `--json`, `--log <файл>`, `--log-level <уровень>`.
 
 ### Одна задача — одно дерево и одна ветка
 

@@ -7,10 +7,11 @@ public sealed record ProjectConfig(string Path, string Language, string? Build);
 
 /// <summary>
 /// Optional project configuration: `.solodotnetharness/harness.json` in the repository root.
-/// Only two fields matter to this tool: `solution` (the main solution path) and `worktree.projects`
-/// (language and build command per directory). A missing file means auto-detection only.
+/// Only three fields matter to this tool: `solution` (the main solution path), `baseBranch` (the base
+/// branch of tasks, `dev` by default) and `worktree.projects` (language and build command per directory).
+/// A missing file means auto-detection only.
 /// </summary>
-public sealed record HarnessConfig(string? Solution, IReadOnlyList<ProjectConfig> Projects)
+public sealed record HarnessConfig(string? Solution, IReadOnlyList<ProjectConfig> Projects, string? BaseBranch = null)
 {
     public static readonly HarnessConfig Empty = new(null, []);
 
@@ -36,12 +37,31 @@ public sealed record HarnessConfig(string? Solution, IReadOnlyList<ProjectConfig
         if (dto is null)
             return Empty;
 
+        if (dto.BaseBranch is not null && string.IsNullOrWhiteSpace(dto.BaseBranch))
+        {
+            throw new LanguageException(1, $"{RelativePath}: baseBranch is empty");
+        }
+
         var projects = (dto.Worktree?.Projects ?? [])
             .Select(item => new ProjectConfig(item.Path ?? "", item.Language ?? "", item.Build))
             .ToList();
         return new HarnessConfig(
             string.IsNullOrWhiteSpace(dto.Solution) ? null : dto.Solution,
-            projects);
+            projects,
+            string.IsNullOrWhiteSpace(dto.BaseBranch) ? null : dto.BaseBranch.Trim());
+    }
+
+    /// <summary>
+    /// Base branch: an explicit `--base` wins; then `baseBranch` from harness.json; then the settings
+    /// fallback (appsettings, `dev` by default).
+    /// </summary>
+    public static string ResolveBaseBranch(string repoRoot, string? explicitBase, string fallback)
+    {
+        if (!string.IsNullOrWhiteSpace(explicitBase))
+            return explicitBase.Trim();
+
+        var configured = Load(repoRoot)?.BaseBranch;
+        return string.IsNullOrWhiteSpace(configured) ? fallback : configured.Trim();
     }
 
     static readonly JsonSerializerOptions Options = new()
@@ -54,6 +74,8 @@ public sealed record HarnessConfig(string? Solution, IReadOnlyList<ProjectConfig
     sealed class HarnessConfigDto
     {
         public string? Solution { get; set; }
+
+        public string? BaseBranch { get; set; }
 
         public WorktreeDto? Worktree { get; set; }
     }
