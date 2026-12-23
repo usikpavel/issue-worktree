@@ -1,7 +1,5 @@
 [![issue-worktree layout: one task, one worktree, one branch](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)
 
-*Click the image to open the full-size animation. It shows two tasks moving from `Backlog` to `Done`: `start` creates the worktree and the branch, `accept --done` merges the branch, removes the tree and moves the task file to `Done`.*
-
 # issue-worktree
 
 **Git worktrees for issue tasks: start, sync, merge, accept, close.**

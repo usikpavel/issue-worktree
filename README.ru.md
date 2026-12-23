@@ -1,7 +1,5 @@
 [![Схема issue-worktree: одна задача, одно дерево, одна ветка](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/layout.svg)
 
-*Нажмите на картинку, чтобы открыть анимацию в полном размере. На ней две задачи проходят путь от `Backlog` до `Done`: `start` создаёт дерево и ветку, `accept --done` вливает ветку, снимает дерево и переносит файл задачи в `Done`.*
-
 # issue-worktree
 
 **Рабочие деревья git для задач: начать, влить свежий, слить, принять, закрыть.**
