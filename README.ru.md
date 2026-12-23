@@ -54,7 +54,7 @@ issue-worktree собирает эти шаги в несколько коман
   деревья: ветка, ahead и behind, правки, размер `Temp/`, инстанс Serena и предупреждения (дерево
   с веткой другой задачи, невлитые ветки `issue/*`, деревья, отставшие от базы).
 
-[![Одна задача двумя способами: руками и через issue-worktree](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/before-after.png)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/before-after.png)
+[![Одна задача двумя способами: руками и через issue-worktree](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/before-after.svg)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/before-after.svg)
 
 *Нажмите на картинку, чтобы открыть её в полном размере. Слева — та же задача руками, справа — три команды инструмента.*
 

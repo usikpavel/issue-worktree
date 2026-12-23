@@ -55,7 +55,7 @@ does not need to remember the order.
   behind, changes, `Temp/` size, the Serena instance and warnings (a tree holding the branch of
   another task, unmerged `issue/*` branches, trees behind the base).
 
-[![Same task, two ways: by hand and with issue-worktree](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/before-after.png)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/before-after.png)
+[![Same task, two ways: by hand and with issue-worktree](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/before-after.svg)](https://raw.githubusercontent.com/usikpavel/issue-worktree/main/assets/before-after.svg)
 
 *Click the image to open the full-size picture. It compares one task done by hand with the three commands of the tool.*
 
