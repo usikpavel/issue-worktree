@@ -86,7 +86,7 @@ issue-worktree accept 42 --done               # влить в базу, снят
 ### dnx (один запуск)
 
 ```bash
-dnx IssueWorktree@0.1.0 --yes --version
+dnx IssueWorktree@0.1.0 --yes -- --version
 ```
 
 ### Глобальный инструмент

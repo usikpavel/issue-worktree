@@ -86,7 +86,7 @@ issue-worktree accept 42 --done               # merge into the base, remove the 
 ### dnx (one-off)
 
 ```bash
-dnx IssueWorktree@0.1.0 --yes --version
+dnx IssueWorktree@0.1.0 --yes -- --version
 ```
 
 ### Global tool
