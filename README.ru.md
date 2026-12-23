@@ -7,6 +7,7 @@
 [![nuget](https://img.shields.io/nuget/v/IssueWorktree)](https://www.nuget.org/packages/IssueWorktree)
 ![OS](https://img.shields.io/badge/OS-Windows%20%7C%20Linux-blue)
 [![license](https://img.shields.io/badge/license-MIT-green)](https://github.com/usikpavel/issue-worktree/blob/v0.1.0/LICENSE)
+[![issues-mcp](https://img.shields.io/badge/issues--mcp-0.1.3-blueviolet)](https://github.com/usikpavel/issues-mcp)
 
 [English](https://github.com/usikpavel/issue-worktree/blob/v0.1.0/README.md) | **Русский**
 
@@ -17,7 +18,7 @@
 
 > **Статус: 0.1.0.** Команды и поля вывода могут меняться до 1.0.
 
-> **Сделан для [Solo .NET Harness](https://github.com/usikpavel/solo-dotnet-harness) и использует [issues-mcp](https://github.com/usikpavel/issues-mcp) (`Issues.Core`), чтобы находить файлы задач по номеру.**
+> **Используется в [Solo .NET Harness](https://github.com/usikpavel/solo-dotnet-harness). Использует [issues-mcp](https://github.com/usikpavel/issues-mcp) (`Issues.Core`), чтобы находить файлы задач по номеру.**
 
 ## Что такое issue-worktree?
 
