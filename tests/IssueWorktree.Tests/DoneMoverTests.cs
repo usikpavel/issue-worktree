@@ -116,6 +116,37 @@ public sealed class DoneMoverTests
     }
 
     [Test]
+    public async Task Removes_Empty_Task_Folder_After_Moving_Last_Subtask()
+    {
+        using var repo = new TempGitRepo();
+        repo.Write("Issues/Review/42/42.2. Sub.md", "# 42.2. Sub\n");
+        repo.Commit("review");
+
+        await DoneMover.MoveAsync(
+            repo.Root, new GitClient(repo.Root), IssueId.Parse("42.2"), CancellationToken.None);
+
+        await Assert.That(File.Exists(Path.Combine(repo.Root, "Issues", "Done", "42", "42.2. Sub.md"))).IsTrue();
+        await Assert.That(Directory.Exists(Path.Combine(repo.Root, "Issues", "Review", "42"))).IsFalse();
+        await Assert.That(Directory.Exists(Path.Combine(repo.Root, "Issues", "Review"))).IsTrue();
+        await Assert.That(repo.Git("status", "--porcelain").Trim()).IsEqualTo(string.Empty);
+    }
+
+    [Test]
+    public async Task Keeps_Task_Folder_With_Another_File()
+    {
+        using var repo = new TempGitRepo();
+        repo.Write("Issues/Review/42/42.2. Sub.md", "# 42.2. Sub\n");
+        repo.Write("Issues/Review/42/notes.txt", "notes\n");
+        repo.Commit("review");
+
+        await DoneMover.MoveAsync(
+            repo.Root, new GitClient(repo.Root), IssueId.Parse("42.2"), CancellationToken.None);
+
+        await Assert.That(Directory.Exists(Path.Combine(repo.Root, "Issues", "Review", "42"))).IsTrue();
+        await Assert.That(File.Exists(Path.Combine(repo.Root, "Issues", "Review", "42", "notes.txt"))).IsTrue();
+    }
+
+    [Test]
     public async Task Refuses_When_Review_Has_No_File()
     {
         using var repo = new TempGitRepo();

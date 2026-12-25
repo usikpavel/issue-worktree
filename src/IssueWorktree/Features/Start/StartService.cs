@@ -275,6 +275,7 @@ public sealed class StartService(GitClient git, string baseBranch)
             // but the move may still be staged - bring it to a commit.
             await CommitStagedMoveAsync(
                 new GitClient(worktreePath), worktreePath, targetRelative, CommitMessage(id), cancellationToken);
+            CleanupEmptyFolders(worktreePath);
             return targetRelative;
         }
 
@@ -284,6 +285,7 @@ public sealed class StartService(GitClient git, string baseBranch)
             {
                 await CommitStagedMoveAsync(
                     new GitClient(worktreePath), worktreePath, targetRelative, CommitMessage(id), cancellationToken);
+                CleanupEmptyFolders(worktreePath);
                 return targetRelative;
             }
 
@@ -329,7 +331,18 @@ public sealed class StartService(GitClient git, string baseBranch)
         var message = CommitMessage(id);
 
         await CommitAsync(worktreeGit, worktreePath, message, cancellationToken);
+        CleanupEmptyFolders(worktreePath);
         return targetRelative;
+    }
+
+    /// <summary>After the move the task folder may be empty: remove empty task folders of the tree.</summary>
+    static void CleanupEmptyFolders(string treePath)
+    {
+        var result = IssueFolderCleanup.RemoveEmpty(Path.Combine(treePath, "Issues"));
+        foreach (var warning in result.Warnings)
+        {
+            Console.Error.WriteLine($"start: cleanup: {warning}");
+        }
     }
 
     /// <summary>

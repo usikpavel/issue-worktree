@@ -267,6 +267,7 @@ task `42`. No tree — exit code 3.
 2. takes the slug from `--slug`, or transliterates the title (up to 40 characters);
 3. creates the branch `issue/<NNN>-<slug>` from the base and the tree `<root>\<NNN>-<slug>`;
 4. moves the task file to `Issues/In Progress/` and commits `NNN: task taken into work (#NNN)`;
+   an empty task folder left in the old queue is removed;
 5. detects the language, builds the tree before the first Serena call (`--no-build` skips it).
 
 ```text
@@ -316,7 +317,8 @@ passed to `close`, `--dry-run` runs the merge checks. `--done` also moves the ta
 `Issues/Review` to `Issues/Done` in the main tree and commits it; the output gets `done=Issues/Done/…`.
 If the file is temporarily held open (Windows `Permission denied`), the move is retried for about a
 second; if it still fails after the merge and close, the command exits with code 1 and prints the
-manual `issues move <NNN> --tree default --to Done`.
+manual `issues move <NNN> --tree default --to Done`. An empty task folder left in `Issues/Review` is
+removed.
 `--done` cannot be combined with `--dry-run` or `--keep-worktree` (exit code 1).
 
 ### `clean-temp <NNN>`

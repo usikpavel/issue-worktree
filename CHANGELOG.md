@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `start` and `accept --done` remove empty task folders left after the last task file is moved out of
+  `Issues/<queue>/<NNN>/` (all queues of the tree); requires `Issues.Core` 0.1.4.
+
 ## 0.1.2 - 2026-12-23
 
 - Base branch is configurable with `baseBranch` in `.solodotnetharness/harness.json`

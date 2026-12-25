@@ -30,6 +30,28 @@ public sealed class StartServiceTests
     }
 
     [Test]
+    public async Task Removes_Empty_Task_Folder_After_Starting_Last_Subtask()
+    {
+        using var repo = CreateRepo("Issues/Backlog/46. Feat - test task.md", "# 46. Feat — test task\n");
+        var service = Service(repo);
+        var parent = await service.StartAsync(
+            "46", null, null, repo.WorktreesRoot, noBuild: true, CancellationToken.None);
+        var subtaskPath = Path.Combine(parent.Path, "Issues", "Backlog", "46", "46.1. Sub.md");
+        Directory.CreateDirectory(Path.GetDirectoryName(subtaskPath)!);
+        await File.WriteAllTextAsync(subtaskPath, "# 46.1. Sub\n");
+        repo.Git("-C", parent.Path, "add", "-A");
+        repo.Git("-C", parent.Path, "commit", "-m", "subtask");
+
+        await service.StartAsync("46.1", null, null, repo.WorktreesRoot, noBuild: true, CancellationToken.None);
+
+        await Assert.That(File.Exists(Path.Combine(
+                parent.Path, "Issues", "In Progress", "46", "46.1. Sub.md")))
+            .IsTrue();
+        await Assert.That(Directory.Exists(Path.Combine(parent.Path, "Issues", "Backlog", "46"))).IsFalse();
+        await Assert.That(Directory.Exists(Path.Combine(parent.Path, "Issues", "Backlog"))).IsTrue();
+    }
+
+    [Test]
     public async Task Rewrites_Relative_Links_In_Moved_Issue()
     {
         using var repo = CreateRepo(

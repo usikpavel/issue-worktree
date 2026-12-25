@@ -29,7 +29,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.3" />
     <PackageReference Include="System.CommandLine" Version="2.0.13" />
-    <PackageReference Include="Issues.Core" Version="0.1.3" />
+    <PackageReference Include="Issues.Core" Version="0.1.4" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.401" PrivateAssets="All" />
   </ItemGroup>
 

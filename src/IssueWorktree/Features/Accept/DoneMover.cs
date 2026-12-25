@@ -80,7 +80,18 @@ public static class DoneMover
             }
         }
 
+        CleanupEmptyFolders(repoRoot);
         return new DoneMoveResult(target, message);
+    }
+
+    /// <summary>After the move the task folder may be empty: remove empty task folders of the tree.</summary>
+    static void CleanupEmptyFolders(string repoRoot)
+    {
+        var result = IssueFolderCleanup.RemoveEmpty(Path.Combine(repoRoot, "Issues"));
+        foreach (var warning in result.Warnings)
+        {
+            Console.Error.WriteLine($"issue-worktree: cleanup: {warning}");
+        }
     }
 
     /// <summary>
