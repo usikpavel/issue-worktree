@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.3 - 2026-12-25
 
 - `start` and `accept --done` remove empty task folders left after the last task file is moved out of
   `Issues/<queue>/<NNN>/` (all queues of the tree); requires `Issues.Core` 0.1.4.
